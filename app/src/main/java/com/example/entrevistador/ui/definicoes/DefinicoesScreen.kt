@@ -74,19 +74,19 @@ fun DefinicoesScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                text = "Definições padrão",
+                text = "Schedule defaults",
                 style = MaterialTheme.typography.headlineMedium,
             )
             Text(
-                text = "A agenda usa estes valores para calcular os horários de cada entrevista.",
+                text = "The schedule uses these settings to calculate interview times.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            CartaoSecao(titulo = "Horário do dia", icone = Icons.Filled.Schedule) {
+            CartaoSecao(titulo = "Daily schedule", icone = Icons.Filled.Schedule) {
                 SeletorHora(
-                    rotulo = "Horário de início",
-                    descricao = "Primeira entrevista do dia",
+                    rotulo = "Start time",
+                    descricao = "First interview of the day",
                     minutos = estado.horarioInicio,
                     aoEscolher = viewModel::definirHorarioInicio,
                 )
@@ -102,18 +102,18 @@ fun DefinicoesScreen(
                 CampoTexto(
                     valor = estado.quantidade,
                     aoAlterar = viewModel::definirQuantidade,
-                    rotulo = "Quantidade por dia",
+                    rotulo = "Daily limit",
                     erro = estado.erros.quantidade,
-                    dica = "Máximo de candidatos no mesmo dia",
+                    dica = "Maximum candidates in one day",
                     numerico = true,
                     placeholder = "6",
                 )
                 CampoTexto(
                     valor = estado.duracao,
                     aoAlterar = viewModel::definirDuracao,
-                    rotulo = "Duração por entrevista",
+                    rotulo = "Interview duration",
                     erro = estado.erros.duracao,
-                    dica = "Em minutos",
+                    dica = "In minutes",
                     numerico = true,
                     placeholder = "45",
                 )
@@ -135,7 +135,7 @@ fun DefinicoesScreen(
                     .padding(12.dp),
             ) {
                 Text(
-                    text = "Prévia do dia",
+                    text = "Daily preview",
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
@@ -167,7 +167,7 @@ fun DefinicoesScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(Icons.Filled.RestartAlt, contentDescription = null)
-                Text("Restaurar valores padrão", modifier = Modifier.padding(start = 8.dp))
+                Text("Restore defaults", modifier = Modifier.padding(start = 8.dp))
             }
         }
     }
@@ -241,9 +241,9 @@ private fun SeletorIntervaloAlmoco(
     var alterandoFim by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.padding(top = 8.dp)) {
-        Text("Almoço", style = MaterialTheme.typography.titleMedium)
+        Text("Lunch break", style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "Ninguém é entrevistado nesse intervalo.",
+            text = "No interviews are scheduled during this break.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -256,13 +256,13 @@ private fun SeletorIntervaloAlmoco(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             CampoHora(
-                rotulo = "Início",
+                rotulo = "Start",
                 minutos = minutosInicio,
                 aoClicar = { alterandoInicio = true },
                 modifier = Modifier.weight(1f),
             )
             CampoHora(
-                rotulo = "Fim",
+                rotulo = "End",
                 minutos = minutosFim,
                 aoClicar = { alterandoFim = true },
                 modifier = Modifier.weight(1f),
@@ -347,17 +347,17 @@ private fun DialogoRelogio(
 
     AlertDialog(
         onDismissRequest = aoFechar,
-        title = { Text("Escolher horário") },
+        title = { Text("Choose time") },
         text = {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 TimePicker(state = estado)
             }
         },
         confirmButton = {
-            Button(onClick = { aoConfirmar(estado.hour * 60 + estado.minute) }) { Text("Confirmar") }
+            Button(onClick = { aoConfirmar(estado.hour * 60 + estado.minute) }) { Text("Confirm") }
         },
         dismissButton = {
-            TextButton(onClick = aoFechar) { Text("Cancelar") }
+            TextButton(onClick = aoFechar) { Text("Cancel") }
         },
     )
 }

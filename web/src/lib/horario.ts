@@ -35,13 +35,13 @@ export function numero(valor: unknown): number {
 }
 
 const DIAS_SEMANA = [
-  'Domingo',
-  'Segunda-feira',
-  'Terça-feira',
-  'Quarta-feira',
-  'Quinta-feira',
-  'Sexta-feira',
-  'Sábado',
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
 ];
 
 export function minutosParaHoraComSufixo(minutos: number): string {
@@ -70,8 +70,8 @@ export function paraTituloAgenda(data: string): string {
   amanha.setDate(amanha.getDate() + 1);
   const isoAmanha = hojeIsoDe(amanha);
   const diaDaSemana = paraDiaDaSemana(data);
-  if (data === hojeIso()) return `Hoje - ${diaDaSemana}`;
-  if (data === isoAmanha) return `Amanhã - ${diaDaSemana}`;
+  if (data === hojeIso()) return `Today - ${diaDaSemana}`;
+  if (data === isoAmanha) return `Tomorrow - ${diaDaSemana}`;
   return `${paraTexto(data)} - ${diaDaSemana}`;
 }
 

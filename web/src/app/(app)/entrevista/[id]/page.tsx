@@ -1,5 +1,7 @@
 'use client';
 
+import { displayRecruitingValue } from '@/lib/display-text';
+
 import { useEffect, useState, use } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
@@ -58,7 +60,7 @@ export default function PaginaEntrevista({ params }: Props) {
   }, [imprimindo]);
 
   const exportarPdf = () => {
-    setGeradoEm(new Date().toLocaleString('pt-BR'));
+    setGeradoEm(new Date().toLocaleString("en-US"));
     setImprimindo(true);
   };
 
@@ -100,14 +102,14 @@ export default function PaginaEntrevista({ params }: Props) {
     return observarRespostas(uid, id, setRespostas);
   }, [uid, id]);
 
-  if (carregando) return <p className="dica">Carregando entrevista…</p>;
+  if (carregando) return <p className="dica">Loading interview…</p>;
 
   if (!entrevista) {
     return (
       <div className="cartao">
-        <strong>Entrevista não encontrada.</strong>
+        <strong>Interview not found.</strong>
         <p className="dica" style={{ margin: 0 }}>
-          <Link href="/agenda">Voltar à agenda</Link>
+          <Link href="/agenda">Back to schedule</Link>
         </p>
       </div>
     );
@@ -124,7 +126,7 @@ export default function PaginaEntrevista({ params }: Props) {
       await acaoInterna();
       setMensagem(sucesso);
     } catch {
-      setMensagem('Não foi possível concluir a operação. Tente novamente.');
+      setMensagem("Could not complete the action. Try again.");
     }
   };
 
@@ -137,7 +139,7 @@ export default function PaginaEntrevista({ params }: Props) {
           inicioReal: Date.now(),
         });
       },
-      'Entrevista iniciada.',
+      "Interview started.",
     );
 
   const finalizar = () =>
@@ -151,7 +153,7 @@ export default function PaginaEntrevista({ params }: Props) {
           fimReal: agora,
         });
       },
-      'Entrevista concluída.',
+      "Interview completed.",
     );
 
   const decidir = (status: StatusEntrevista, sucesso: string) =>
@@ -160,7 +162,7 @@ export default function PaginaEntrevista({ params }: Props) {
   const reabrir = () =>
     acao(
       () => reabrirEntrevista(uid, id),
-      'Candidato reaberto. Pode ajustar as respostas e iniciar de novo.',
+      "Candidate reopened. You can update the answers and start again.",
     );
 
   const podeIniciar = !emAndamento && !finalizada;
@@ -168,7 +170,7 @@ export default function PaginaEntrevista({ params }: Props) {
   return (
     <div className="tela">
       <div className="cartao">
-        <div className="secao-titulo">Candidato</div>
+        <div className="secao-titulo">Candidate</div>
         <div
           style={{
             display: 'flex',
@@ -185,19 +187,19 @@ export default function PaginaEntrevista({ params }: Props) {
             {ROTULO_STATUS[entrevista.status]}
           </span>
           <button className="botao botao-secundario" onClick={exportarPdf}>
-            Exportar PDF
+            Export PDF
           </button>
         </div>
         {entrevista.categoria && (
           <p className="dica" style={{ margin: 0 }}>
-            Categoria: {entrevista.categoria}
+            Category: {entrevista.categoria}
           </p>
         )}
         <p className="dica" style={{ margin: 0 }}>
           {formatarTelefone(entrevista.telefone)}
         </p>
         <p className="dica" style={{ margin: 0 }}>
-          {dataParaTexto(entrevista.data)} · {minutosParaHora(entrevista.inicioMinutos)} às{' '}
+          {dataParaTexto(entrevista.data)} · {minutosParaHora(entrevista.inicioMinutos)} to{' '}
           {minutosParaHora(entrevista.inicioMinutos + entrevista.duracaoMinutos)}
         </p>
         {vaga ? (
@@ -217,7 +219,7 @@ export default function PaginaEntrevista({ params }: Props) {
       {emAndamento && (
         <div className="cartao">
           <button className="botao" onClick={() => setConfirmarFinalizacao(true)}>
-            Finalizar entrevista
+            Finish interview
           </button>
         </div>
       )}
@@ -231,8 +233,7 @@ export default function PaginaEntrevista({ params }: Props) {
           </div>
           <div className="cartao">
             <p className="dica" style={{ margin: 0 }}>
-              Toque em Iniciar para começar. A entrevista só começa a contar o tempo a partir
-              daí, e o horário real fica registrado.
+              Select Start to begin the timer and record the actual start time.
             </p>
           </div>
         </>
@@ -241,9 +242,9 @@ export default function PaginaEntrevista({ params }: Props) {
       {finalizada && (
         <ResumoFinalizado
           entrevista={entrevista}
-          aoAprovar={() => decidir('APROVADO', 'Candidato aprovado para a próxima fase.')}
-          aoReprovar={() => decidir('REPROVADO', 'Candidato reprovado.')}
-          aoEncerrar={() => decidir('ENCERRADA', 'Candidato encerrado.')}
+          aoAprovar={() => decidir('APROVADO', "Candidate approved for the next stage.")}
+          aoReprovar={() => decidir('REPROVADO', "Candidate rejected.")}
+          aoEncerrar={() => decidir('ENCERRADA', "Candidate closed.")}
           aoReabrir={reabrir}
         />
       )}
@@ -273,10 +274,10 @@ export default function PaginaEntrevista({ params }: Props) {
 
       {confirmarFinalizacao && (
         <Dialogo
-          titulo="Finalizar entrevista?"
-          texto="O tempo total é registrado e o roteiro preenchido é salvo."
-          confirmar="Finalizar"
-          cancelar="Continuar"
+          titulo="Finish interview?"
+          texto="The total time and completed answers will be saved."
+          confirmar="Finish"
+          cancelar="Continue"
           aoConfirmar={() => {
             setConfirmarFinalizacao(false);
             void finalizar();
@@ -289,7 +290,7 @@ export default function PaginaEntrevista({ params }: Props) {
         <div className="cartao" onClick={() => setMensagem('')}>
           <strong>{mensagem}</strong>
           <p className="dica" style={{ margin: 0 }}>
-            Toque para fechar.
+            Tap to close.
           </p>
         </div>
       )}
@@ -343,33 +344,33 @@ function DocumentoImpressao({
       <div className="doc-cabecalho">
         <h1>{entrevista.nome}</h1>
         {entrevista.categoria && (
-          <p className="doc-linha-info">Categoria: {entrevista.categoria}</p>
+          <p className="doc-linha-info">Category: {entrevista.categoria}</p>
         )}
-        <p className="doc-linha-info">Telefone: {formatarTelefone(entrevista.telefone)}</p>
+        <p className="doc-linha-info">Phone: {formatarTelefone(entrevista.telefone)}</p>
         <p className="doc-linha-info">
-          Entrevista: {dataParaTexto(entrevista.data)} ·{' '}
-          {minutosParaHora(entrevista.inicioMinutos)} às{' '}
+          Interview: {dataParaTexto(entrevista.data)} ·{' '}
+          {minutosParaHora(entrevista.inicioMinutos)} to{' '}
           {minutosParaHora(entrevista.inicioMinutos + entrevista.duracaoMinutos)}
         </p>
-        <p className="doc-linha-info">Situação: {ROTULO_STATUS[entrevista.status]}</p>
+        <p className="doc-linha-info">Status: {ROTULO_STATUS[entrevista.status]}</p>
       </div>
 
       {vaga && (
         <>
-          <h2>Vaga</h2>
+          <h2>Job</h2>
           <p className="doc-par">
             {vaga.titulo}
             {vaga.empresa ? ` — ${vaga.empresa}` : ''}
           </p>
           <p className="doc-resposta">
             {[
-              vaga.tipoContrato && `Contrato: ${vaga.tipoContrato}`,
-              horarioDaVaga(vaga) && `Jornada: ${horarioDaVaga(vaga)}`,
-              vaga.salarioBeneficios && `Salário e benefícios: ${vaga.salarioBeneficios}`,
-              vaga.tempoExperiencia && `Experiência: ${vaga.tempoExperiencia}`,
-              vaga.escolaridade && `Escolaridade: ${vaga.escolaridade}`,
-              vaga.exigeHabilitacao && `Habilitação: ${vaga.exigeHabilitacao}`,
-              vaga.resumoAtividades && `Atividades: ${vaga.resumoAtividades}`,
+              vaga.tipoContrato && `Contract: ${displayRecruitingValue(vaga.tipoContrato)}`,
+              horarioDaVaga(vaga) && `Work hours: ${horarioDaVaga(vaga)}`,
+              vaga.salarioBeneficios && `Pay and benefits: ${vaga.salarioBeneficios}`,
+              vaga.tempoExperiencia && `Experience: ${vaga.tempoExperiencia}`,
+              vaga.escolaridade && `Education: ${displayRecruitingValue(vaga.escolaridade)}`,
+              vaga.exigeHabilitacao && `Driver’s license: ${displayRecruitingValue(vaga.exigeHabilitacao)}`,
+              vaga.resumoAtividades && `Responsibilities: ${vaga.resumoAtividades}`,
             ]
               .filter(Boolean)
               .join('\n')}
@@ -377,27 +378,27 @@ function DocumentoImpressao({
         </>
       )}
 
-      <h2>Currículo</h2>
+      <h2>Résumé</h2>
       {entrevista.curriculo.trim() ? (
         <p className="doc-resposta">{entrevista.curriculo}</p>
       ) : (
-        <p className="doc-par">Sem resumo do currículo escrito.</p>
+        <p className="doc-par">No written résumé summary.</p>
       )}
       {entrevista.nomeArquivoCurriculo && (
-        <p className="doc-par">Arquivo anexado: {entrevista.nomeArquivoCurriculo}</p>
+        <p className="doc-par">Attachment: {entrevista.nomeArquivoCurriculo}</p>
       )}
 
       {experiencias.length > 0 && (
         <>
-          <h2>Experiência profissional</h2>
+          <h2>Work experience</h2>
           <table className="doc-tabela">
             <thead>
               <tr>
-                <th>Local</th>
-                <th>Ano</th>
-                <th>Duração</th>
-                <th>Cargo</th>
-                <th>Motivo da saída</th>
+                <th>Employer</th>
+                <th>Year</th>
+                <th>Duration</th>
+                <th>Role</th>
+                <th>Reason for leaving</th>
               </tr>
             </thead>
             <tbody>
@@ -415,9 +416,9 @@ function DocumentoImpressao({
         </>
       )}
 
-      <h2>{roteiro?.titulo ?? 'Roteiro'}</h2>
+      <h2>{roteiro?.titulo ?? "Interview guide"}</h2>
       {respondidas.length === 0 ? (
-        <p className="doc-par">Nenhuma resposta registrada neste roteiro.</p>
+        <p className="doc-par">No answers recorded for this guide.</p>
       ) : (
         respondidas.map((p) => (
           <div key={p.id}>
@@ -427,7 +428,7 @@ function DocumentoImpressao({
         ))
       )}
 
-      <p className="doc-rodape">EntrevistaMais — gerado em {geradoEm}</p>
+      <p className="doc-rodape">EntrevistaMais — generated on {geradoEm}</p>
     </div>
   );
 }
@@ -470,8 +471,8 @@ function CartaoCronometro({
       </div>
       <p className="dica" style={{ margin: 0 }}>
         {tempoExcedido
-          ? `Passou do tempo previsto de ${duracaoPrevistaMinutos} min`
-          : `Tempo previsto: ${duracaoPrevistaMinutos} min`}
+          ? `Exceeded the scheduled ${duracaoPrevistaMinutos} min`
+          : `Scheduled duration: ${duracaoPrevistaMinutos} min`}
       </p>
     </div>
   );
@@ -487,8 +488,8 @@ function Abas({
   habilitada: boolean;
 }) {
   const opcoes: [AbaEntrevista, string][] = [
-    ['CURRICULO', 'Currículo'],
-    ['ROTEIRO', 'Roteiro'],
+    ['CURRICULO', "Résumé"],
+    ['ROTEIRO', "Interview guide"],
   ];
   return (
     <div className="fieldset" style={{ marginBottom: 12 }}>
@@ -533,16 +534,16 @@ function ResumoFinalizado({
     <div className="cartao">
       <strong>
         {encerrada
-          ? 'Candidato encerrado'
+          ? "Candidate closed"
           : status === 'APROVADO'
-            ? 'Candidato aprovado'
+            ? "Candidate approved"
             : status === 'REPROVADO'
-              ? 'Candidato reprovado'
-              : 'Entrevista concluída'}
+              ? "Candidate rejected"
+              : "Interview completed"}
       </strong>
       {duracao ? (
         <p className="dica" style={{ margin: 0 }}>
-          Duração real: {duracao}
+          Actual duration: {duracao}
         </p>
       ) : null}
 
@@ -550,33 +551,33 @@ function ResumoFinalizado({
         {!decidido && !encerrada && (
           <>
             <button className="botao botao-perigo" onClick={aoReprovar}>
-              Reprovar
+              Reject
             </button>
             <button className="botao" onClick={aoAprovar}>
-              Aprovar
+              Approve
             </button>
           </>
         )}
         {!encerrada && decidido && (
           <button className="botao" onClick={aoEncerrar}>
-            Encerrar
+            Close
           </button>
         )}
       </div>
 
       <p className="dica">
         {encerrada
-          ? 'O registro, as respostas e o currículo continuam guardados. Para refazer a entrevista, use Reabrir.'
+          ? "The record, answers, and résumé are kept. Select Reopen to interview the candidate again."
           : decidido
-            ? 'Você pode trocar a decisão, encerrar ou reabrir a qualquer momento.'
-            : 'Você pode aprovar, reprovar ou encerrar este candidato.'}
+            ? "You can change the decision, close the candidate, or reopen the interview at any time."
+            : "You can approve, reject, or close this candidate."}
       </p>
 
       <button className="botao botao-secundario" onClick={aoReabrir}>
-        Reabrir candidato
+        Reopen candidate
       </button>
       <p className="dica" style={{ margin: 0 }}>
-        As respostas e o currículo já preenchidos são mantidos.
+        Existing answers and the résumé are kept.
       </p>
     </div>
   );
@@ -641,7 +642,7 @@ function BlocoCurriculo({
 
       if (!novaAba) setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
-      setErroAnexo('Não consegui buscar este currículo no banco de dados.');
+      setErroAnexo("Could not load this résumé.");
     }
   };
 
@@ -655,28 +656,28 @@ function BlocoCurriculo({
         nomeArquivoCurriculo: novo.name,
       });
       setErroAnexo('');
-      aoMensagem('Currículo anexado.');
+      aoMensagem("Résumé attached.");
     } catch (erro) {
       const detalhe = erro instanceof Error ? erro.message : '';
-      setErroAnexo(`Não consegui enviar o currículo. ${detalhe}`.trim());
+      setErroAnexo(`Could not upload the résumé. ${detalhe}`.trim());
     }
   };
 
   const salvar = async () => {
     await salvarResumoCurriculo(uid, e.id, texto);
     setEditando(false);
-    aoMensagem('Currículo atualizado.');
+    aoMensagem("Résumé updated.");
   };
 
   return (
     <div className="cartao">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <div className="secao-titulo" style={{ flex: 1, margin: 0 }}>
-          Currículo
+          Résumé
         </div>
         {!editando && (
           <button className="botao botao-secundario" onClick={() => setEditando(true)}>
-            Editar
+            Edit
           </button>
         )}
       </div>
@@ -689,14 +690,14 @@ function BlocoCurriculo({
         >
           <div>{e.nomeArquivoCurriculo}</div>
           <div className="dica" style={{ margin: 0 }}>
-            {e.tipoCurriculo === 'PDF' ? 'PDF anexado · toque para abrir' : 'Imagem anexada'}
+            {e.tipoCurriculo === 'PDF' ? "PDF attached · tap to open" : "Image attached"}
           </div>
         </div>
       )}
 
       {!temArquivo && !editando && (
         <label className="campo arquivo" style={{ marginTop: 12, display: 'block' }}>
-          Anexar PDF ou imagem
+          Attach a PDF or image
           <input
             type="file"
             accept=".pdf,image/*"
@@ -718,8 +719,8 @@ function BlocoCurriculo({
       {editando ? (
         <>
           <div style={{ marginTop: 12 }}>
-            <span className="dica">Resumo do currículo</span>
-            <div className="dica">Se o candidato enviou arquivo, escreva aqui só o essencial.</div>
+            <span className="dica">Résumé summary</span>
+            <div className="dica">If the candidate submitted a file, record the key details here.</div>
             <textarea
               className="campo"
               rows={8}
@@ -730,7 +731,7 @@ function BlocoCurriculo({
           </div>
           <div className="acoes">
             <button className="botao" onClick={() => void salvar()}>
-              Salvar
+              Save
             </button>
             <button
               className="botao botao-secundario"
@@ -739,14 +740,13 @@ function BlocoCurriculo({
                 setEditando(false);
               }}
             >
-              Cancelar
+              Cancel
             </button>
           </div>
         </>
       ) : e.curriculo.trim() === '' && !temArquivo ? (
         <p className="dica" style={{ marginBottom: 0 }}>
-          Nenhum currículo lançado para este candidato. Anexe o PDF/imagem ou toque em Editar
-          para escrever o resumo.
+          No résumé for this candidate. Attach a PDF or image, or select Edit to write a summary.
         </p>
       ) : (
         <p style={{ marginBottom: 0 }}>{e.curriculo}</p>
@@ -778,13 +778,13 @@ function AbaRoteiro({
     return (
       <div className="cartao">
         <p className="dica" style={{ margin: 0 }}>
-          Nenhum roteiro cadastrado.
+          No interview guide saved.
         </p>
       </div>
     );
   }
 
-  const diaEHora = `${dataParaTexto(entrevista.data)} às ${String(
+  const diaEHora = `${dataParaTexto(entrevista.data)} to ${String(
     Math.floor(entrevista.inicioMinutos / 60),
   ).padStart(2, '0')}h${String(entrevista.inicioMinutos % 60).padStart(2, '0')}`;
 
@@ -803,10 +803,9 @@ function AbaRoteiro({
 
       {somenteLeitura && (
         <div className="cartao">
-          <strong>Respostas registradas</strong>
+          <strong>Saved answers</strong>
           <p className="dica" style={{ margin: 0 }}>
-            Esta entrevista foi finalizada. As respostas abaixo são o registro final e não
-            podem mais ser editadas.
+            This interview is complete. The answers below are the final record and are read-only.
           </p>
         </div>
       )}
@@ -853,10 +852,9 @@ function BlocoVaga({ vaga }: { vaga: Vaga | undefined }) {
   if (!vaga) {
     return (
       <div className="cartao">
-        <strong>Informações da vaga</strong>
+        <strong>Job details</strong>
         <p className="dica" style={{ margin: 0 }}>
-          Nenhuma vaga vinculada a esta entrevista. Cadastre a aba Vagas para estas informações
-          aparecerem aqui.
+          No job is linked to this interview. Add a job and link it to show its details here.
         </p>
       </div>
     );
@@ -864,16 +862,16 @@ function BlocoVaga({ vaga }: { vaga: Vaga | undefined }) {
 
   return (
     <div className="cartao">
-      <strong>Informações da vaga</strong>
+      <strong>Job details</strong>
       <p className="titulo" style={{ fontSize: 18, margin: '4px 0 0' }}>
         {vaga.titulo}
       </p>
-      <ItemDaVaga rotulo="Horário de trabalho" valor={vaga.horarioTrabalho} />
-      <ItemDaVaga rotulo="Salário e benefícios" valor={vaga.salarioBeneficios} />
-      <ItemDaVaga rotulo="Tempo de experiência" valor={vaga.tempoExperiencia} />
-      <ItemDaVaga rotulo="Escolaridade" valor={vaga.escolaridade} />
-      <ItemDaVaga rotulo="Precisa de habilitação" valor={vaga.exigeHabilitacao} />
-      <ItemDaVaga rotulo="Resumo das atividades principais" valor={vaga.resumoAtividades} />
+      <ItemDaVaga rotulo="Work hours" valor={vaga.horarioTrabalho} />
+      <ItemDaVaga rotulo="Pay and benefits" valor={vaga.salarioBeneficios} />
+      <ItemDaVaga rotulo="Experience required" valor={vaga.tempoExperiencia} />
+      <ItemDaVaga rotulo="Education" valor={displayRecruitingValue(vaga.escolaridade)} />
+      <ItemDaVaga rotulo="Driver’s license required" valor={displayRecruitingValue(vaga.exigeHabilitacao)} />
+      <ItemDaVaga rotulo="Key responsibilities" valor={vaga.resumoAtividades} />
     </div>
   );
 }
@@ -905,7 +903,7 @@ function CampoPergunta({
 }) {
   const preenchidoPeloApp = valor === '' && automatico !== '';
   const dica = preenchidoPeloApp
-    ? 'Preenchido pelo app — pode editar se precisar.'
+    ? "Prefilled. Edit if needed."
     : pergunta.dica || null;
 
   if (pergunta.tipo === 'SIM_NAO') {
@@ -924,13 +922,13 @@ function CampoPergunta({
           {['Sim', 'Não'].map((opcao) => (
             <span
               key={opcao}
-              className={selecionado === opcao ? 'selecionado' : ''}
+              className={displayRecruitingValue(selecionado) === displayRecruitingValue(opcao) ? 'selecionado' : ''}
               style={somenteLeitura ? { opacity: 0.6 } : undefined}
               onClick={() => {
                 if (!somenteLeitura) aoAlterar(opcao);
               }}
             >
-              {opcao}
+              {displayRecruitingValue(opcao)}
             </span>
           ))}
         </div>
@@ -1034,11 +1032,11 @@ function TabelaExperiencias({
   }, [uid, entrevistaId]);
 
   const colunas: [keyof LinhaExperiencia, string][] = [
-    ['local', 'Local'],
-    ['ano', 'Ano'],
-    ['duracao', 'Duração'],
-    ['cargo', 'Cargo'],
-    ['motivoSaida', 'Motivo da saída'],
+    ['local', "Employer"],
+    ['ano', "Year"],
+    ['duracao', "Duration"],
+    ['cargo', "Role"],
+    ['motivoSaida', "Reason for leaving"],
   ];
 
   const adicionar = async () => {
@@ -1065,7 +1063,7 @@ function TabelaExperiencias({
   return (
     <div className="cartao">
       <div className="secao-titulo" style={{ margin: 0 }}>
-        Locais onde trabalhou
+        Previous employers
       </div>
       {pergunta.dica && (
         <div className="dica" style={{ fontSize: 12 }}>
@@ -1107,8 +1105,8 @@ function TabelaExperiencias({
                     {!somenteLeitura && (
                       <button
                         className="icone-botao"
-                        title="Remover linha"
-                        aria-label="Remover linha"
+                        title="Remove row"
+                        aria-label="Remove row"
                         onClick={() => void removerExperiencia(uid, entrevistaId, linha.id)}
                       >
                         🗑
@@ -1124,7 +1122,7 @@ function TabelaExperiencias({
 
       {!somenteLeitura && (
         <button className="botao botao-secundario" onClick={() => void adicionar()}>
-          Adicionar local
+          Add employer
         </button>
       )}
     </div>

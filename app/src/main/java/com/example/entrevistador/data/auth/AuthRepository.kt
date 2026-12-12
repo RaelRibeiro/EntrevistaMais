@@ -34,17 +34,17 @@ fun Throwable.paraErroAuth(): ResultadoAuth.Erro {
     return ResultadoAuth.Erro(
         when (codigo) {
             "email_already_in_use" ->
-                "Este e-mail já tem conta. Entre com a senha que você já usou."
+                "This email address already has an account. Sign in with your existing password."
             "invalid_credential", "wrong_password", "user_not_found" ->
-                "E-mail ou senha incorretos."
-            "weak_password" -> "A senha é fraca demais."
-            "invalid_email" -> "E-mail inválido."
+                "Incorrect email address or password."
+            "weak_password" -> "The password is too weak."
+            "invalid_email" -> "Invalid email address."
             "network_request_failed" ->
-                "Sem conexão com a internet. Verifique a rede e tente de novo."
+                "No internet connection. Check your network and try again."
             "too_many_requests" ->
-                "Muitas tentativas seguidas. Espere um instante e tente de novo."
+                "Too many attempts. Wait a moment and try again."
             else -> message?.takeIf { it.isNotBlank() }
-                ?: "Não foi possível concluir a operação. Tente novamente."
+                ?: "Could not complete the action. Try again."
         }
     )
 }

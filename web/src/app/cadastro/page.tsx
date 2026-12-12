@@ -19,11 +19,11 @@ export default function PaginaCadastro() {
     evento.preventDefault();
     setErro('');
     if (senha.length < 6) {
-      setErro('A senha precisa de pelo menos 6 caracteres.');
+      setErro("The password must be at least 6 characters long.");
       return;
     }
     if (senha !== confirma) {
-      setErro('As senhas não conferem.');
+      setErro("The passwords do not match.");
       return;
     }
     try {
@@ -40,15 +40,15 @@ export default function PaginaCadastro() {
 
   return (
     <main className="login-caixa">
-      <h1>Criar conta</h1>
+      <h1>Create account</h1>
       <p className="subtitulo">
-        A mesma conta funciona no site e no aplicativo.
+        Use the same account on the web and in the app.
       </p>
 
       <form onSubmit={aoCadastrar}>
         <input
           className="campo"
-          placeholder="Seu nome"
+          placeholder="Your name"
           value={nome}
           onChange={(e) => setNome(e.target.value)}
           required
@@ -56,7 +56,7 @@ export default function PaginaCadastro() {
         <input
           className="campo"
           type="email"
-          placeholder="E-mail"
+          placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -64,7 +64,7 @@ export default function PaginaCadastro() {
         <input
           className="campo"
           type="password"
-          placeholder="Senha (mínimo 6 caracteres)"
+          placeholder="Password (at least 6 characters)"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
           required
@@ -72,20 +72,20 @@ export default function PaginaCadastro() {
         <input
           className="campo"
           type="password"
-          placeholder="Repetir a senha"
+          placeholder="Confirm password"
           value={confirma}
           onChange={(e) => setConfirma(e.target.value)}
           required
         />
         {erro && <p className="erro">{erro}</p>}
         <button className="botao" type="submit" style={{ width: '100%' }}>
-          Criar conta
+          Create account
         </button>
       </form>
 
       <p className="dica" style={{ textAlign: 'center', marginTop: 14 }}>
-        Já tem conta? <Link href="/login">Entrar</Link> ·{' '}
-        <Link href="/">Voltar</Link>
+        Already have an account? <Link href="/login">Sign in</Link> ·{' '}
+        <Link href="/">Back</Link>
       </p>
     </main>
   );
@@ -94,9 +94,9 @@ export default function PaginaCadastro() {
 function erroDe(e: unknown): string {
   const codigo = (e as { code?: string })?.code ?? '';
   const mensagens: Record<string, string> = {
-    'auth/email-already-in-use': 'Este e-mail já tem conta.',
-    'auth/invalid-email': 'E-mail inválido.',
-    'auth/weak-password': 'Senha muito fraca (mínimo 6 caracteres).',
+    'auth/email-already-in-use': "This email address already has an account.",
+    'auth/invalid-email': "Enter a valid email address.",
+    'auth/weak-password': "Use a stronger password with at least 6 characters.",
   };
-  return mensagens[codigo] ?? 'Não foi possível criar a conta. Tente novamente.';
+  return mensagens[codigo] ?? "Could not create the account. Try again.";
 }

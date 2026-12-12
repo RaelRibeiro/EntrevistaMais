@@ -1,5 +1,6 @@
 package com.example.entrevistador.ui.entrevista
 
+import com.example.entrevistador.core.englishRecruitingLabel
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -118,19 +119,19 @@ fun EntrevistaScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = estado.entrevista?.nome ?: "Entrevista",
+                        text = estado.entrevista?.nome ?: "Interview",
                         maxLines = 1,
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = aoVoltar) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = {
                     if (estado.entrevista != null) {
                         IconButton(onClick = { viewModel.exportarPdf(context) }) {
-                            Icon(Icons.Filled.Share, contentDescription = "Exportar PDF")
+                            Icon(Icons.Filled.Share, contentDescription = "Export PDF")
                         }
                     }
                 },
@@ -156,7 +157,7 @@ fun EntrevistaScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Entrevista não encontrada.")
+                Text("Interview not found.")
             }
             return@Scaffold
         }
@@ -214,8 +215,8 @@ fun EntrevistaScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     ) {
                         Text(
-                            text = "Toque em Iniciar para começar. A entrevista só começa a contar " +
-                                "o tempo a partir daí, e o horário real fica registrado.",
+                            text = "Tap Start to begin the timer. " +
+                                "The app records the actual start time.",
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(16.dp),
                         )
@@ -260,7 +261,7 @@ fun EntrevistaScreen(
                     ),
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
-                    Text("Finalizar entrevista", modifier = Modifier.padding(start = 8.dp))
+                    Text("Finish interview", modifier = Modifier.padding(start = 8.dp))
                 }
             }
 
@@ -271,18 +272,18 @@ fun EntrevistaScreen(
     if (confirmarFinalizacao) {
         AlertDialog(
             onDismissRequest = { confirmarFinalizacao = false },
-            title = { Text("Finalizar entrevista?") },
-            text = { Text("O tempo total é registrado e o roteiro preenchido é salvo.") },
+            title = { Text("Finish interview?") },
+            text = { Text("The total duration and completed guide are saved.") },
             confirmButton = {
                 Button(
                     onClick = {
                         confirmarFinalizacao = false
                         viewModel.finalizar()
                     },
-                ) { Text("Finalizar") }
+                ) { Text("Finish") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmarFinalizacao = false }) { Text("Continuar") }
+                TextButton(onClick = { confirmarFinalizacao = false }) { Text("Continue") }
             },
         )
     }
@@ -302,7 +303,7 @@ private fun PerfilCandidato(estado: EstadoEntrevista, entrevista: Entrevista) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            TituloSecao(texto = "Candidato")
+            TituloSecao(texto = "Candidate")
 
             Text(
                 text = entrevista.nome,
@@ -409,9 +410,9 @@ private fun CartaoCronometro(
                 )
                 Text(
                     text = if (tempoExcedido) {
-                        "Passou do tempo previsto de $duracaoPrevistaMinutos min"
+                        "Exceeded the expected duration of $duracaoPrevistaMinutos min"
                     } else {
-                        "Tempo previsto: $duracaoPrevistaMinutos min"
+                        "Expected duration: $duracaoPrevistaMinutos min"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -458,16 +459,16 @@ private fun ResumoFinalizado(
         ) {
             Text(
                 text = when {
-                    encerrada -> "Candidato encerrado"
-                    entrevista.status == StatusEntrevista.APROVADO -> "Candidato aprovado"
-                    entrevista.status == StatusEntrevista.REPROVADO -> "Candidato reprovado"
-                    else -> "Entrevista concluída"
+                    encerrada -> "Candidate closed"
+                    entrevista.status == StatusEntrevista.APROVADO -> "Candidate approved"
+                    entrevista.status == StatusEntrevista.REPROVADO -> "Candidate rejected"
+                    else -> "Interview completed"
                 },
                 style = MaterialTheme.typography.titleMedium,
             )
             if (duracao != null) {
                 Text(
-                    text = "Duração real: ${duracao.paraCronometro()}",
+                    text = "Actual duration: ${duracao.paraCronometro()}",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -482,21 +483,21 @@ private fun ResumoFinalizado(
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
-                    ) { Text("Reprovar") }
-                    Button(onClick = aoAprovar) { Text("Aprovar") }
+                    ) { Text("Reject") }
+                    Button(onClick = aoAprovar) { Text("Approve") }
                 } else {
                     if (!encerrada) {
-                        OutlinedButton(onClick = aoEncerrar) { Text("Encerrar") }
+                        OutlinedButton(onClick = aoEncerrar) { Text("Close candidate") }
                     }
                 }
             }
 
             Text(
                 text = when {
-                    encerrada -> "O registro, as respostas e o currículo continuam guardados. " +
-                        "Para refazer a entrevista, use Reabrir."
-                    status.decidido -> "Você pode trocar a decisão, encerrar ou reabrir a qualquer momento."
-                    else -> "Você pode aprovar, reprovar ou encerrar este candidato."
+                    encerrada -> "The record, answers, and résumé are kept. " +
+                        "Reopen the interview to conduct it again."
+                    status.decidido -> "You can change the decision, close the candidate, or reopen the interview at any time."
+                    else -> "You can approve, reject, or close this candidate."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -505,10 +506,10 @@ private fun ResumoFinalizado(
             TextButton(
                 onClick = aoReabrir,
                 modifier = Modifier.padding(top = 8.dp),
-            ) { Text("Reabrir candidato") }
+            ) { Text("Reopen candidate") }
 
             Text(
-                text = "As respostas e o currículo já preenchidos são mantidos.",
+                text = "Existing answers and résumé are kept.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -555,13 +556,13 @@ private fun AbaCurriculo(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TituloSecao(
-                texto = "Currículo",
+                texto = "Résumé",
                 modifier = Modifier.weight(1f),
             )
             if (!estado.curriculoEditando) {
                 TextButton(onClick = aoEditar) {
                     Icon(Icons.Filled.Edit, contentDescription = null)
-                    Text("Editar", modifier = Modifier.padding(start = 4.dp))
+                    Text("Edit", modifier = Modifier.padding(start = 4.dp))
                 }
             }
         }
@@ -591,9 +592,9 @@ private fun AbaCurriculo(
                         )
                         Text(
                             text = if (entrevista.tipoCurriculo == TipoCurriculo.PDF) {
-                                "PDF anexado · toque para abrir"
+                                "PDF attached · tap to open"
                             } else {
-                                "Imagem anexada"
+                                "Image attached"
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -601,7 +602,7 @@ private fun AbaCurriculo(
                     }
                     Icon(
                         Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = "Abrir currículo",
+                        contentDescription = "Open résumé",
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
                 }
@@ -609,7 +610,7 @@ private fun AbaCurriculo(
         } else if (!estado.curriculoEditando) {
             OutlinedButton(onClick = aoAnexar, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.AttachFile, contentDescription = null)
-                Text("Anexar PDF ou imagem", modifier = Modifier.padding(start = 8.dp))
+                Text("Attach a PDF or image", modifier = Modifier.padding(start = 8.dp))
             }
         }
 
@@ -617,19 +618,19 @@ private fun AbaCurriculo(
             CampoTexto(
                 valor = estado.curriculo,
                 aoAlterar = aoAlterar,
-                rotulo = "Resumo do currículo",
-                dica = "Se o candidato enviou arquivo, escreva aqui só o essencial.",
+                rotulo = "Résumé summary",
+                dica = "Summarize the key points if the candidate attached a file.",
                 umaLinha = false,
                 minimoLinhas = 8,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = aoSalvar) { Text("Salvar") }
-                TextButton(onClick = aoCancelarEdicao) { Text("Cancelar") }
+                Button(onClick = aoSalvar) { Text("Save") }
+                TextButton(onClick = aoCancelarEdicao) { Text("Cancel") }
             }
         } else if (estado.curriculo.isBlank() && !entrevista.temArquivoCurriculo) {
             Text(
-                text = "Nenhum currículo lançado para este candidato. Anexe o PDF/imagem ou " +
-                    "toque em Editar para escrever o resumo.",
+                text = "This candidate has no résumé. Attach a PDF or image, or " +
+                    "select Edit to write a summary.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -645,7 +646,7 @@ private fun AbaRoteiro(estado: EstadoEntrevista, viewModel: EntrevistaViewModel)
 
     if (roteiro == null) {
         Text(
-            text = "Nenhum roteiro cadastrado.",
+            text = "No interview guide has been created.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -659,10 +660,10 @@ private fun AbaRoteiro(estado: EstadoEntrevista, viewModel: EntrevistaViewModel)
         TituloSecao(texto = roteiro.titulo)
 
         if (somenteLeitura) {
-            CartaoSecao(titulo = "Respostas registradas") {
+            CartaoSecao(titulo = "Recorded answers") {
                 Text(
-                    text = "Esta entrevista foi finalizada. As respostas abaixo são o " +
-                        "registro final e não podem mais ser editadas.",
+                    text = "This interview is complete. These answers are the " +
+                        "final record and can no longer be edited.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -700,10 +701,10 @@ private fun AbaRoteiro(estado: EstadoEntrevista, viewModel: EntrevistaViewModel)
 @Composable
 private fun BlocoVaga(vaga: Vaga?) {
     if (vaga == null) {
-        CartaoSecao(titulo = "Informações da vaga") {
+        CartaoSecao(titulo = "Job details") {
             Text(
-                text = "Nenhuma vaga vinculada a esta entrevista. Cadastre a aba Vagas para " +
-                    "estas informações aparecerem aqui.",
+                text = "No job is linked to this interview. Add a job and link it " +
+                    "to show its details here.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -711,14 +712,14 @@ private fun BlocoVaga(vaga: Vaga?) {
         return
     }
 
-    CartaoSecao(titulo = "Informações da vaga", icone = Icons.Filled.Work) {
+    CartaoSecao(titulo = "Job details", icone = Icons.Filled.Work) {
         Text(vaga.titulo, style = MaterialTheme.typography.titleMedium)
-        ItemDaVaga("Horário de trabalho", vaga.horarioTrabalho)
-        ItemDaVaga("Salário e benefícios", vaga.salarioBeneficios)
-        ItemDaVaga("Tempo de experiência", vaga.tempoExperiencia)
-        ItemDaVaga("Escolaridade", vaga.escolaridade)
-        ItemDaVaga("Precisa de habilitação", vaga.exigeHabilitacao)
-        ItemDaVaga("Resumo das atividades principais", vaga.resumoAtividades)
+        ItemDaVaga("Work hours", vaga.horarioTrabalho)
+        ItemDaVaga("Pay and benefits", vaga.salarioBeneficios)
+        ItemDaVaga("Experience required", vaga.tempoExperiencia)
+        ItemDaVaga("Education", vaga.escolaridade.englishRecruitingLabel())
+        ItemDaVaga("Driver’s license required", vaga.exigeHabilitacao.englishRecruitingLabel())
+        ItemDaVaga("Key responsibilities", vaga.resumoAtividades)
     }
 }
 
@@ -754,7 +755,7 @@ private fun CampoPergunta(
         OpcoesSimNao(
             rotulo = pergunta.titulo,
             dica = when {
-                preenchidoPeloApp -> "Preenchido pelo app — pode editar se precisar."
+                preenchidoPeloApp -> "Prefilled. Edit if needed."
                 pergunta.dica.isNotBlank() -> pergunta.dica
                 else -> null
             },
@@ -773,7 +774,7 @@ private fun CampoPergunta(
         aoAlterar = aoAlterar,
         rotulo = pergunta.titulo,
         dica = when {
-            preenchidoPeloApp -> "Preenchido pelo app — pode editar se precisar."
+            preenchidoPeloApp -> "Prefilled. Edit if needed."
             pergunta.dica.isNotBlank() -> pergunta.dica
             else -> null
         },
@@ -829,9 +830,9 @@ private fun OpcoesSimNao(
         ) {
             listOf("Sim", "Não").forEach { opcao ->
                 FilterChip(
-                    selected = selecionado.equals(opcao, ignoreCase = true),
+                    selected = selecionado.englishRecruitingLabel().equals(opcao.englishRecruitingLabel(), ignoreCase = true),
                     onClick = { aoSelecionar(opcao) },
-                    label = { Text(opcao) },
+                    label = { Text(opcao.englishRecruitingLabel()) },
                     enabled = habilitado,
                 )
             }
@@ -847,7 +848,7 @@ private fun TabelaExperiencias(
     aoRemover: (Int) -> Unit,
     somenteLeitura: Boolean = false,
 ) {
-    CartaoSecao(titulo = "Locais onde trabalhou") {
+    CartaoSecao(titulo = "Previous employers") {
         estado.experiencias.forEachIndexed { indice, linha ->
             CartaoLinhaTabela(
                 indice = indice,
@@ -861,7 +862,7 @@ private fun TabelaExperiencias(
         if (!somenteLeitura) {
             OutlinedButton(onClick = aoAdicionar, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Add, contentDescription = null)
-                Text("Adicionar local", modifier = Modifier.padding(start = 8.dp))
+                Text("Add employer", modifier = Modifier.padding(start = 8.dp))
             }
         }
     }
@@ -892,14 +893,14 @@ private fun CartaoLinhaTabela(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Celula(
                     valor = linha.local,
-                    rotulo = "Local",
+                    rotulo = "Employer",
                     peso = 2f,
                     somenteLeitura = somenteLeitura,
                     modifier = Modifier.weight(2f),
                 ) { aoAlterar(indice, linha.copy(local = it)) }
                 Celula(
                     valor = linha.ano,
-                    rotulo = "Ano",
+                    rotulo = "Year",
                     peso = 1f,
                     somenteLeitura = somenteLeitura,
                     modifier = Modifier.weight(1f),
@@ -908,14 +909,14 @@ private fun CartaoLinhaTabela(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Celula(
                     valor = linha.cargo,
-                    rotulo = "Cargo",
+                    rotulo = "Role",
                     peso = 1.3f,
                     somenteLeitura = somenteLeitura,
                     modifier = Modifier.weight(1.3f),
                 ) { aoAlterar(indice, linha.copy(cargo = it)) }
                 Celula(
                     valor = linha.duracao,
-                    rotulo = "Duração",
+                    rotulo = "Duration",
                     peso = 1f,
                     somenteLeitura = somenteLeitura,
                     modifier = Modifier.weight(1f),
@@ -923,7 +924,7 @@ private fun CartaoLinhaTabela(
             }
             Celula(
                 valor = linha.motivoSaida,
-                rotulo = "Motivo da saída",
+                rotulo = "Reason for leaving",
                 peso = 1f,
                 somenteLeitura = somenteLeitura,
                 modifier = Modifier.fillMaxWidth(),
@@ -937,7 +938,7 @@ private fun CartaoLinhaTabela(
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
-                    Text("Remover local", modifier = Modifier.padding(start = 4.dp))
+                    Text("Remove employer", modifier = Modifier.padding(start = 4.dp))
                 }
             }
         }

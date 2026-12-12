@@ -33,49 +33,49 @@ object PdfExport {
         val documento = Escritor()
         documento.titulo(entrevista.nome)
         if (entrevista.categoria.isNotBlank()) {
-            documento.subtitulo("Categoria: ${entrevista.categoria}")
+            documento.subtitulo("Category: ${entrevista.categoria}")
         }
-        documento.subtitulo("Telefone: ${formatarTelefone(entrevista.telefone)}")
+        documento.subtitulo("Phone: ${formatarTelefone(entrevista.telefone)}")
         documento.subtitulo(
-            "Entrevista: ${entrevista.data.paraTextoPtBr()} · " +
+            "Interview: ${entrevista.data.paraTextoPtBr()} · " +
                 "${entrevista.inicioMinutos.minutosParaHora()} às ${entrevista.fimMinutos.minutosParaHora()}",
         )
-        documento.subtitulo("Situação: ${entrevista.status.rotulo}")
+        documento.subtitulo("Status: ${entrevista.status.rotulo}")
 
         if (vaga != null) {
-            documento.secao("Vaga")
+            documento.secao("Job")
             documento.paragrafo(vaga.resumoCurto())
             listOfNotNull(
-                vaga.tipoContrato.takeIf { it.isNotBlank() }?.let { "Contrato: $it" },
-                vaga.horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Jornada: $it" },
-                vaga.salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Salário e benefícios: $it" },
-                vaga.tempoExperiencia.takeIf { it.isNotBlank() }?.let { "Experiência: $it" },
-                vaga.escolaridade.takeIf { it.isNotBlank() }?.let { "Escolaridade: $it" },
-                vaga.exigeHabilitacao.takeIf { it.isNotBlank() }?.let { "Habilitação: $it" },
-                vaga.resumoAtividades.takeIf { it.isNotBlank() }?.let { "Atividades: $it" },
+                vaga.tipoContrato.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Contract: $it" },
+                vaga.horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Work hours: $it" },
+                vaga.salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Pay and benefits: $it" },
+                vaga.tempoExperiencia.takeIf { it.isNotBlank() }?.let { "Experience: $it" },
+                vaga.escolaridade.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Education: $it" },
+                vaga.exigeHabilitacao.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Driver’s license: $it" },
+                vaga.resumoAtividades.takeIf { it.isNotBlank() }?.let { "Responsibilities: $it" },
             ).forEach { documento.paragrafo(it) }
         }
 
-        documento.secao("Currículo")
+        documento.secao("Résumé")
         if (entrevista.curriculo.isBlank()) {
-            documento.paragrafo("Sem resumo do currículo escrito.")
+            documento.paragrafo("No written résumé summary.")
         } else {
             documento.paragrafo(entrevista.curriculo)
         }
         if (entrevista.nomeArquivoCurriculo.isNotBlank()) {
-            documento.paragrafo("Arquivo anexado: ${entrevista.nomeArquivoCurriculo}")
+            documento.paragrafo("Attachment: ${entrevista.nomeArquivoCurriculo}")
         }
 
         val preenchidas = experiencias.filter { it.preenchida }
         if (preenchidas.isNotEmpty()) {
-            documento.secao("Experiência profissional")
+            documento.secao("Work experience")
             documento.tabela(
                 colunas = listOf(
-                    "Local" to 2f,
-                    "Ano" to 0.9f,
-                    "Duração" to 1.1f,
-                    "Cargo" to 1.4f,
-                    "Motivo da saída" to 1.8f,
+                    "Employer" to 2f,
+                    "Year" to 0.9f,
+                    "Duration" to 1.1f,
+                    "Role" to 1.4f,
+                    "Reason for leaving" to 1.8f,
                 ),
                 linhas = preenchidas.map { item ->
                     listOf(item.local, item.ano, item.duracao, item.cargo, item.motivoSaida)
@@ -83,12 +83,12 @@ object PdfExport {
             )
         }
 
-        documento.secao(roteiro?.titulo ?: "Roteiro")
+        documento.secao(roteiro?.titulo ?: "Interview guide")
         val perguntas = roteiro?.perguntas.orEmpty()
             .filter { it.tipo != TipoResposta.SECAO && it.tipo != TipoResposta.TABELA_EXPERIENCIAS }
         val respondidas = perguntas.filter { !respostas[it.id].isNullOrBlank() }
         if (respondidas.isEmpty()) {
-            documento.paragrafo("Nenhuma resposta registrada neste roteiro.")
+            documento.paragrafo("No answers recorded for this guide.")
         } else {
             respondidas.forEach { pergunta ->
                 documento.pergunta(pergunta.titulo)
@@ -106,12 +106,12 @@ object PdfExport {
         vagas: List<Vaga>,
     ): File {
         val documento = Escritor()
-        documento.titulo("Agenda de entrevistas")
+        documento.titulo("Interview schedule")
         documento.subtitulo(data.paraTituloAgenda())
         documento.subtitulo("${entrevistas.size} candidato(s) neste dia")
 
         if (entrevistas.isEmpty()) {
-            documento.paragrafo("Nenhuma entrevista neste dia.")
+            documento.paragrafo("No interviews on this day.")
         } else {
             val porId = vagas.associateBy { it.id }
             entrevistas.sortedBy { it.inicioMinutos }.forEach { item ->
@@ -120,10 +120,10 @@ object PdfExport {
                 )
                 documento.paragrafo(
                     listOfNotNull(
-                        item.categoria.takeIf { it.isNotBlank() }?.let { "Categoria: $it" },
-                        item.telefone.takeIf { it.isNotBlank() }?.let { "Telefone: ${formatarTelefone(it)}" },
-                        item.vagaId?.let { porId[it]?.titulo }?.let { "Vaga: $it" },
-                        "Situação: ${item.status.rotulo}",
+                        item.categoria.takeIf { it.isNotBlank() }?.let { "Category: $it" },
+                        item.telefone.takeIf { it.isNotBlank() }?.let { "Phone: ${formatarTelefone(it)}" },
+                        item.vagaId?.let { porId[it]?.titulo }?.let { "Job: $it" },
+                        "Status: ${item.status.rotulo}",
                     ).joinToString("\n"),
                 )
             }

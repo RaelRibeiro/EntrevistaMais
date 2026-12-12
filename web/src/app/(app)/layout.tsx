@@ -8,10 +8,10 @@ import { useMobile, URL_APK } from '@/lib/useMobile';
 import { garantirRoteiroPadrao } from '@/lib/firestore';
 
 const ITENS = [
-  { rota: '/agenda', rotulo: 'Agenda' },
-  { rota: '/vagas', rotulo: 'Vagas' },
-  { rota: '/definicoes', rotulo: 'Definições' },
-  { rota: '/roteiro', rotulo: 'Roteiro' },
+  { rota: '/agenda', rotulo: "Schedule" },
+  { rota: '/vagas', rotulo: "Jobs" },
+  { rota: '/definicoes', rotulo: "Settings" },
+  { rota: '/roteiro', rotulo: "Interview guide" },
 ];
 
 export default function LayoutApp({ children }: { children: React.ReactNode }) {
@@ -41,7 +41,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
   }, [usuario?.uid]);
 
   if (carregando || !usuario) {
-    return <main className="pagina">Carregando…</main>;
+    return <main className="pagina">Loading…</main>;
   }
 
   return (
@@ -68,17 +68,16 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
           )}
           <button
             className="icone-botao"
-            title={usuario.email ?? 'Conta'}
+            title={usuario.email ?? "Account"}
             onClick={() => void sair().then(() => router.replace('/'))}
           >
-            Sair
+            Sign out
           </button>
         </nav>
       </header>
       {!online && (
         <div className="aviso-offline nao-imprimir">
-          Você está sem internet. O que já foi carregado continua disponível e as
-          alterações são enviadas quando a conexão voltar.
+          You are offline. Previously loaded data is available, and changes will sync when you reconnect.
         </div>
       )}
       <main className="pagina">{children}</main>

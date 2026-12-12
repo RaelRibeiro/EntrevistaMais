@@ -19,14 +19,14 @@ export const ehEncerravel = (status: StatusEntrevista) =>
   status === StatusEntrevista.CONCLUIDA || ehDecidido(status);
 
 export const ROTULO_STATUS: Record<StatusEntrevista, string> = {
-  AGENDADA: 'Agendada',
-  EM_ANDAMENTO: 'Em andamento',
-  CONCLUIDA: 'Concluída',
-  CANCELADA: 'Cancelada',
-  NAO_COMPARECEU: 'Não compareceu',
-  APROVADO: 'Aprovado',
-  REPROVADO: 'Reprovado',
-  ENCERRADA: 'Encerrada',
+  AGENDADA: "Scheduled",
+  EM_ANDAMENTO: "In progress",
+  CONCLUIDA: "Completed",
+  CANCELADA: "Canceled",
+  NAO_COMPARECEU: "No-show",
+  APROVADO: "Approved",
+  REPROVADO: "Rejected",
+  ENCERRADA: "Closed",
 };
 
 export const DECIDIDOS: StatusEntrevista[] = [
@@ -66,14 +66,14 @@ export const TipoResposta = {
 export type TipoResposta = (typeof TipoResposta)[keyof typeof TipoResposta];
 
 export const ROTULO_TIPO: Record<TipoResposta, string> = {
-  TEXTO: 'Texto',
-  TEXTO_LONGO: 'Texto longo',
-  NUMERO: 'Número',
-  SIM_NAO: 'Sim/Não',
-  DATA: 'Data',
-  AUTOMATICO: 'Automático',
-  SECAO: 'Seção',
-  TABELA_EXPERIENCIAS: 'Tabela de locais',
+  TEXTO: "Text",
+  TEXTO_LONGO: "Long text",
+  NUMERO: "Number",
+  SIM_NAO: "Yes/No",
+  DATA: "Date",
+  AUTOMATICO: "Automatic",
+  SECAO: "Section",
+  TABELA_EXPERIENCIAS: "Employment history table",
 };
 
 export const RespostaAutomatica = {
@@ -87,11 +87,11 @@ export const RespostaAutomatica = {
 export type RespostaAutomatica = (typeof RespostaAutomatica)[keyof typeof RespostaAutomatica];
 
 export const ROTULO_AUTOMATICA: Record<RespostaAutomatica, string> = {
-  NENHUMA: 'Preencher manualmente',
-  DIA_E_HORA: 'Dia e hora da entrevista',
-  NOME_CANDIDATO: 'Nome do candidato',
-  TELEFONE_CANDIDATO: 'Telefone do candidato',
-  DADOS_DA_VAGA: 'Informações da vaga',
+  NENHUMA: "Enter manually",
+  DIA_E_HORA: "Interview date and time",
+  NOME_CANDIDATO: "Candidate name",
+  TELEFONE_CANDIDATO: "Candidate phone number",
+  DADOS_DA_VAGA: "Job details",
 };
 
 export const TipoCurriculo = {
@@ -169,7 +169,7 @@ export function horarioDaVaga(vaga: Pick<Vaga, 'horarioTrabalho' | 'entradaMinut
   const preenchido = (m: number) => Number.isFinite(m) && m >= 0;
   if (preenchido(vaga.entradaMinutos) && preenchido(vaga.saidaMinutos)) {
     const h = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    return `${h(vaga.entradaMinutos)} às ${h(vaga.saidaMinutos)}`;
+    return `${h(vaga.entradaMinutos)} to ${h(vaga.saidaMinutos)}`;
   }
   return vaga.horarioTrabalho;
 }

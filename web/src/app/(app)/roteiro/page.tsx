@@ -55,17 +55,16 @@ export default function PaginaRoteiro() {
 
   return (
     <div>
-      <h1 className="titulo">Roteiro</h1>
+      <h1 className="titulo">Interview guide</h1>
       <p className="subtitulo">
-        As perguntas são as mesmas para todas as vagas, a menos que uma vaga
-        tenha o seu próprio roteiro.
+        Jobs use the default questions unless they have a custom interview guide.
       </p>
 
       <div className="cartao">
-        <strong>Roteiro padrão do processo</strong>
+        <strong>Default interview guide</strong>
         {padrao && (
           <div className="dica">
-            {perguntas[padrao.id]?.length ?? 0} perguntas
+            {perguntas[padrao.id]?.length ?? 0} questions
           </div>
         )}
         <div className="acoes">
@@ -78,7 +77,7 @@ export default function PaginaRoteiro() {
               })
             }
           >
-            {padrao ? 'Editar padrão' : 'Criar roteiro padrão'}
+            {padrao ? "Edit default guide" : "Create default guide"}
           </button>
         </div>
       </div>
@@ -87,11 +86,11 @@ export default function PaginaRoteiro() {
         const roteiroDaVaga = porVaga.find((r) => r.vagaId === Number(vaga.id));
         return (
           <div className="cartao" key={vaga.id}>
-            <strong>Roteiro da vaga — {vaga.titulo}</strong>
+            <strong>Job guide — {vaga.titulo}</strong>
             <div className="dica">
               {roteiroDaVaga
-                ? `${perguntas[roteiroDaVaga.id]?.length ?? 0} perguntas próprias`
-                : 'Usa o roteiro padrão até ser editado'}
+                ? `${perguntas[roteiroDaVaga.id]?.length ?? 0} custom questions`
+                : "Uses the default guide until customized"}
             </div>
             <div className="acoes">
               <button
@@ -103,7 +102,7 @@ export default function PaginaRoteiro() {
                   })
                 }
               >
-                {roteiroDaVaga ? 'Editar' : 'Criar roteiro desta vaga'}
+                {roteiroDaVaga ? "Edit" : "Create a guide for this job"}
               </button>
               {roteiroDaVaga && (
                 <button
@@ -111,7 +110,7 @@ export default function PaginaRoteiro() {
                   onClick={() => {
                     if (
                       confirm(
-                        'Voltar ao padrão? O roteiro desta vaga é apagado e ela volta a seguir o padrão.',
+                        "Restore the default guide? This job’s custom guide will be removed.",
                       )
                     ) {
                       apagarRoteiro(uid, roteiroDaVaga.id).then(() =>
@@ -123,7 +122,7 @@ export default function PaginaRoteiro() {
                     }
                   }}
                 >
-                  Voltar ao padrão
+                  Restore default guide
                 </button>
               )}
             </div>
@@ -138,9 +137,9 @@ export default function PaginaRoteiro() {
           tituloBase={
             alvo.vagaId
               ? alvo.roteiro
-                ? `Roteiro da vaga — ${vagas.find((v) => v.id === alvo.vagaId)?.titulo ?? ''}`
-                : `${padrao?.titulo ?? 'Roteiro padrão'} — ${vagas.find((v) => v.id === alvo.vagaId)?.titulo ?? ''}`
-              : 'Roteiro padrão'
+                ? `Job guide — ${vagas.find((v) => v.id === alvo.vagaId)?.titulo ?? ''}`
+                : `${padrao?.titulo ?? "Default guide"} — ${vagas.find((v) => v.id === alvo.vagaId)?.titulo ?? ''}`
+              : "Default guide"
           }
           vagaId={alvo.vagaId}
           perguntasIniciais={
@@ -204,16 +203,15 @@ function EditorRoteiro({
 
   return (
     <div className="cartao" style={{ marginTop: 18 }}>
-      <strong>{vagaId ? 'Roteiro da vaga' : 'Roteiro padrão'}</strong>
+      <strong>{vagaId ? "Job interview guide" : "Default guide"}</strong>
       <input
         className="campo"
         value={titulo}
         onChange={(e) => setTitulo(e.target.value)}
-        placeholder="Título do roteiro"
+        placeholder="Guide title"
       />
       <p className="dica">
-        {lista.length} perguntas. A vaga sem roteiro próprio acompanha o padrão;
-        ao salvar, ela cria o próprio.
+        {lista.length} questions. A job without a custom guide follows the default. Saving here creates a custom guide.
       </p>
 
       {vaiTerConteudo && (
@@ -229,7 +227,7 @@ function EditorRoteiro({
             )
           }
         >
-          Usar perguntas iniciais
+          Use starter questions
         </button>
       )}
 
@@ -237,7 +235,7 @@ function EditorRoteiro({
         <button
           className="botao botao-secundario"
           onClick={() => {
-            if (!confirm('Restaurar as perguntas originais do roteiro padrão?')) return;
+            if (!confirm("Restore the original default questions?")) return;
             setLista(
               ROTEIRO_PADRAO_INICIAL.map((p) => ({
                 ...p,
@@ -247,7 +245,7 @@ function EditorRoteiro({
             );
           }}
         >
-          Restaurar perguntas originais
+          Restore original questions
         </button>
       )}
 
@@ -288,15 +286,15 @@ function EditorRoteiro({
           ])
         }
       >
-        Adicionar pergunta
+        Add question
       </button>
 
       <div className="acoes">
         <button className="botao" onClick={salvar}>
-          Salvar roteiro
+          Save guide
         </button>
         <button className="botao botao-secundario" onClick={aoFechar}>
-          Cancelar
+          Cancel
         </button>
       </div>
     </div>
@@ -328,11 +326,11 @@ function PerguntaEditavel({
   return (
     <div className="cartao" style={{ padding: 12, marginBottom: 10 }}>
       <div className="dica" style={{ marginBottom: 4 }}>
-        Pergunta {indice + 1}
+        Question {indice + 1}
       </div>
       <input
         className="campo"
-        placeholder="Texto da pergunta"
+        placeholder="Question text"
         value={pergunta.titulo}
         onChange={(e) => aoAlterar({ ...pergunta, titulo: e.target.value })}
       />

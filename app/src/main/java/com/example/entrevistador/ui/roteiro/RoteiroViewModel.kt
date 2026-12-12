@@ -151,7 +151,7 @@ class RoteiroViewModel(
         val atual = estado.value
         val titulo = atual.rascunhoTitulo.trim()
         if (titulo.isBlank()) {
-            _mensagem.value = "Dê um título ao roteiro."
+            _mensagem.value = "Enter a title for the guide."
             return
         }
 
@@ -162,7 +162,7 @@ class RoteiroViewModel(
             if (vagaId != null) {
                 repository.salvarParaVaga(vagaId, titulo, perguntas)
                 _rascunho.value = Rascunho(salvo = true)
-                _mensagem.value = "Roteiro da vaga salvo."
+                _mensagem.value = "Job interview guide saved."
                 return@launch
             }
 
@@ -172,7 +172,7 @@ class RoteiroViewModel(
             )
             repository.salvarPerguntas(roteiroId = id, perguntas = perguntas)
             _rascunho.value = Rascunho(salvo = true)
-            _mensagem.value = "Roteiro salvo."
+            _mensagem.value = "Interview guide saved."
         }
     }
 
@@ -181,7 +181,7 @@ class RoteiroViewModel(
             if (vagaId != null) {
                 repository.voltarAoRoteiroPadrao(vagaId)
                 _rascunho.value = Rascunho(salvo = true)
-                _mensagem.value = "Esta vaga voltou a usar o roteiro padrão."
+                _mensagem.value = "This job now uses the default guide."
                 return@launch
             }
 
@@ -192,7 +192,7 @@ class RoteiroViewModel(
 
             repository.salvarPerguntas(roteiro.id, RoteiroRepository.perguntasPadrao(roteiro.id))
             _rascunho.value = Rascunho(salvo = true)
-            _mensagem.value = "Perguntas originais restauradas."
+            _mensagem.value = "Original questions restored."
         }
     }
 

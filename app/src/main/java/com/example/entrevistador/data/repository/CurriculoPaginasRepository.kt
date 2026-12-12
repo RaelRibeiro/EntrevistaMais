@@ -20,7 +20,7 @@ class CurriculoPaginasRepository(
 
     suspend fun paginas(caminho: String): Resultado = withContext(Dispatchers.IO) {
         val arquivo = arquivoPronto(caminho)
-            ?: return@withContext Resultado.Erro("Currículo não encontrado neste aparelho.")
+            ?: return@withContext Resultado.Erro("Résumé not found on this device.")
 
         if (!arquivo.name.endsWith(PDF, ignoreCase = true)) {
             return@withContext Resultado.Paginas(listOf(arquivo.absolutePath))
@@ -46,23 +46,23 @@ class CurriculoPaginasRepository(
             renderizarPaginas(arquivo, pastaDoArquivo)
         } catch (e: SecurityException) {
 
-            Resultado.Erro("O Android bloqueou a abertura deste currículo.")
+            Resultado.Erro("Android blocked access to this résumé.")
         } catch (e: FileNotFoundException) {
             if (!anexoRepository.ehCaminhoNuvem(caminho)) {
-                return Resultado.Erro("O arquivo deste currículo não está mais no aparelho.")
+                return Resultado.Erro("This résumé file is no longer on the device.")
             }
             val novo = runCatching { anexoRepository.baixarDaNuvem(caminho) }.getOrNull()
                 ?.let(::File)
                 ?.takeIf { it.isFile && it.length() > 0L }
-                ?: return Resultado.Erro("Não consegui baixar este currículo do banco de dados.")
+                ?: return Resultado.Erro("Could not download this résumé from the database.")
             runCatching { pastaDoArquivo.deleteRecursively() }
             try {
                 renderizarPaginas(novo, pastaDoArquivo)
             } catch (e2: Exception) {
-                Resultado.Erro("Não consegui abrir o currículo: ${e2.message ?: "PDF inválido"}")
+                Resultado.Erro("Could not open the résumé: ${e2.message ?: "PDF inválido"}")
             }
         } catch (e: Exception) {
-            Resultado.Erro("Não consegui abrir o currículo: ${e.message ?: "PDF inválido"}")
+            Resultado.Erro("Could not open the résumé: ${e.message ?: "PDF inválido"}")
         }
     }
 
@@ -72,7 +72,7 @@ class CurriculoPaginasRepository(
         PdfRenderer(descritor).use { renderizador ->
             val quantidade = renderizador.pageCount
             if (quantidade <= 0) {
-                return Resultado.Erro("Não consegui ler as páginas deste PDF.")
+                return Resultado.Erro("Could not read the PDF pages.")
             }
 
             val caminhos = mutableListOf<String>()

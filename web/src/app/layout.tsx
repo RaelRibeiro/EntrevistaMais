@@ -4,9 +4,9 @@ import { RegistroPwa } from '@/components/RegistroPwa';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'EntrevistaMais — agenda de entrevistas para recrutadores',
+  title: "EntrevistaMais — Interview scheduling for recruiters",
   description:
-    'Agenda de entrevistas que calcula os horários sozinha: candidatos, vagas, currículos, roteiro de perguntas e decisões no mesmo lugar. No app e no site, com a mesma conta.',
+    "Automatically schedule interviews and keep candidates, jobs, résumés, interview guides, and decisions together on Android and the web.",
   applicationName: 'EntrevistaMais',
   manifest: '/manifest.webmanifest',
   icons: {
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="en">
       <body>
         <RegistroPwa />
         <AuthProvider>{children}</AuthProvider>

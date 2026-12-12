@@ -18,7 +18,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { doc, setDoc, Timestamp } from 'firebase/firestore';
-import { obterAuth, obterDb } from '@/lib/firebase';
+import { firebaseConfigurado, obterAuth, obterDb } from '@/lib/firebase';
 
 interface AuthDados {
   usuario: User | null;
@@ -33,9 +33,10 @@ const AuthContext = createContext<AuthDados | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<User | null>(null);
-  const [carregando, setCarregando] = useState(true);
+  const [carregando, setCarregando] = useState(firebaseConfigurado);
 
   useEffect(() => {
+    if (!firebaseConfigurado()) return;
     const desativar = onAuthStateChanged(obterAuth(), (user) => {
       setUsuario(user);
       setCarregando(false);
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthDados {
   const contexto = useContext(AuthContext);
-  if (!contexto) throw new Error('useAuth precisa estar dentro de <AuthProvider>.');
+  if (!contexto) throw new Error("useAuth must be used inside <AuthProvider>.");
   return contexto;
 }
 

@@ -7,65 +7,65 @@ import { useMobile, URL_APK } from '@/lib/useMobile';
 const RECURSOS = [
   {
     icone: '⏱',
-    titulo: 'Horário calculado sozinho',
+    titulo: "Automatic time slots",
     texto:
-      'Você diz o início, a duração e o intervalo. Cada candidato entra na fila do dia e o próximo horário já sai preenchido — se algo atrasar, a agenda inteira recalcula.',
+      "Set the start time, duration, and break. Each candidate gets the next available slot. If an interview runs late, the rest of the day adjusts.",
   },
   {
     icone: '🗂',
-    titulo: 'Vaga cadastrada uma vez',
+    titulo: "Reusable job details",
     texto:
-      'Salário, jornada, endereço e benefícios ficam salvos. Na entrevista, os dados da vaga já estão lá, sem voltar para a planilha.',
+      "Save pay, hours, location, and benefits once. The details appear in each interview for that role.",
   },
   {
     icone: '📋',
-    titulo: 'Roteiro com respostas prontas',
+    titulo: "Guides with prefilled answers",
     texto:
-      'Perguntas na ordem, com dia, hora, nome e dados da vaga escritos sozinhos. Você confere, ajusta o que precisar e avança.',
+      "Follow questions in order, with the date, time, candidate name, and job details already filled in. Review and edit as needed.",
   },
   {
     icone: '🎯',
-    titulo: 'Do agendamento à decisão',
+    titulo: "From booking to decision",
     texto:
-      'Agendada, em andamento, aprovada, reprovada ou encerrada: cada candidato tem status claro e nada se perde no meio do dia corrido.',
+      "Track scheduled and ongoing interviews, record a decision, and close candidates when finished.",
   },
   {
     icone: '📎',
-    titulo: 'Currículo guardado junto',
+    titulo: "Résumés attached to interviews",
     texto:
-      'PDF ou imagem do candidato e o resumo do currículo ficam no mesmo lugar da entrevista, disponíveis no app e no site.',
+      "Keep the candidate’s PDF or image and résumé notes with the interview, available on Android and the web.",
   },
   {
     icone: '🔒',
-    titulo: 'Conta isolada por recrutador',
+    titulo: "Private recruiter accounts",
     texto:
-      'Cada recrutador enxerga apenas os próprios candidatos, vagas e roteiros. Sem dado cruzado entre contas.',
+      "Each recruiter can access only their own candidates, jobs, and interview guides.",
   },
 ];
 
 const PASSOS = [
   {
-    titulo: 'Configure uma vez',
+    titulo: "Set your interview hours",
     texto:
-      'Defina horário de início, duração da entrevista, intervalo entre candidatos e quantas cabe por dia.',
+      "Set a start time, interview length, breaks, and the daily limit.",
   },
   {
-    titulo: 'Agende em segundos',
+    titulo: "Add a candidate",
     texto:
-      'Nome, telefone, vaga e currículo. O horário do candidato já vem calculado e pode ser ajustado na hora.',
+      "Enter the name, phone number, job, and résumé. The proposed time is ready to use or adjust.",
   },
   {
-    titulo: 'Entreviste com o roteiro em mãos',
+    titulo: "Follow your interview guide",
     texto:
-      'Abra o candidato, siga as perguntas e encerre com a decisão — aprovar, reprovar ou reabrir depois.',
+      "Open the candidate’s record, follow the questions, and record your decision. You can reopen the interview later.",
   },
 ];
 
 const FILA = [
-  { hora: '09:00', nome: 'Marina Souza', status: 'Aprovada', classe: 'aprovado' },
-  { hora: '09:45', nome: 'João Pereira', status: 'Em andamento', classe: 'em_andamento' },
-  { hora: '10:30', nome: 'Ana Beatriz', status: 'Agendada', classe: 'agendada' },
-  { hora: '11:15', nome: 'Carlos Lima', status: 'Agendada', classe: 'agendada' },
+  { hora: '09:00', nome: 'Marina Souza', status: "Approved", classe: 'aprovado' },
+  { hora: '09:45', nome: 'João Pereira', status: "In progress", classe: 'em_andamento' },
+  { hora: '10:30', nome: 'Ana Beatriz', status: "Scheduled", classe: 'agendada' },
+  { hora: '11:15', nome: 'Carlos Lima', status: "Scheduled", classe: 'agendada' },
 ];
 
 export default function PaginaInicial() {
@@ -76,19 +76,19 @@ export default function PaginaInicial() {
     <>
       {usuario ? (
         <Link className="botao lp-botao" href="/agenda">
-          Ir para a agenda
+          Open schedule
         </Link>
       ) : mobile && URL_APK ? (
         <a className="botao lp-botao" href={URL_APK} download>
-          Baixar o aplicativo
+          Download the app
         </a>
       ) : (
         <>
           <Link className="botao lp-botao" href="/cadastro">
-            Criar conta grátis
+            Create a free account
           </Link>
           <Link className="botao botao-secundario lp-botao" href="/login">
-            Já tenho conta
+            Sign in
           </Link>
         </>
       )}
@@ -104,13 +104,13 @@ export default function PaginaInicial() {
           {!carregando &&
             (usuario ? (
               <Link href="/agenda" className="ativo">
-                Abrir agenda
+                Open schedule
               </Link>
             ) : (
               <>
-                <Link href="/login">Entrar</Link>
+                <Link href="/login">Sign in</Link>
                 <Link href="/cadastro" className="ativo">
-                  Criar conta
+                  Create account
                 </Link>
               </>
             ))}
@@ -119,38 +119,34 @@ export default function PaginaInicial() {
 
       <section className="lp-hero">
         <div className="lp-hero-texto">
-          <span className="lp-selo">Para quem entrevista todo dia</span>
+          <span className="lp-selo">Interview scheduling for recruiters</span>
 
           <h1 className="lp-titulo">
-            Sua agenda de entrevistas{' '}
-            <span className="lp-grifo">montada sozinha</span>
+            Your interview schedule,{' '}
+            <span className="lp-grifo">planned for you</span>
           </h1>
 
           <p className="lp-subtitulo">
-            Você define o início, a duração e o limite do dia. O EntrevistaMais
-            encaixa cada candidato no horário certo, mostra quantas vagas do dia
-            já foram usadas e leva o roteiro de perguntas para dentro da
-            entrevista.
+            Set your hours and daily limit. EntrevistaMais assigns each candidate a time, tracks remaining slots, and puts your question guide inside the interview.
           </p>
 
           <div className="lp-acoes">{acoes}</div>
 
           <ul className="lp-notas">
-            <li>Grátis</li>
-            <li>Mesma conta no app e no site</li>
-            <li>Android 8 ou superior</li>
+            <li>Free to use</li>
+            <li>One account on Android and the web</li>
+            <li>Android 7 or later</li>
           </ul>
 
           {mobile && (
             <p className="lp-aviso">
               {URL_APK ? (
                 <>
-                  Prefere o app? O botão acima baixa o{' '}
-                  <strong>EntrevistaMais</strong> direto no celular — o site
-                  também funciona por aqui.
+                  Prefer the app? Download{' '}
+                  <strong>EntrevistaMais</strong> on your phone or keep using the web app here.
                 </>
               ) : (
-                <>O site também funciona no celular, com a mesma conta.</>
+                <>The web app also works on your phone with the same account.</>
               )}
             </p>
           )}
@@ -158,12 +154,12 @@ export default function PaginaInicial() {
 
         <div className="lp-preview" aria-hidden>
           <div className="lp-preview-topo">
-            <strong>Hoje, quinta-feira</strong>
+            <strong>Today, Thursday</strong>
             <span className="lp-vagas">
               <span className="lp-vagas-barra">
                 <span className="lp-vagas-preenchido" style={{ width: '60%' }} />
               </span>
-              3 de 5 vagas
+              3 of 5 slots
             </span>
           </div>
 
@@ -177,13 +173,13 @@ export default function PaginaInicial() {
 
           <div className="lp-preview-pe">
             <span className="lp-pe-bolha">↻</span>
-            <span>Horário alterado? Um toque volta ao calculado.</span>
+            <span>Need to undo a time change? Restore the suggested slot with one tap.</span>
           </div>
         </div>
       </section>
 
       <section className="lp-secao">
-        <p className="secao-titulo">O que você ganha</p>
+        <p className="secao-titulo">What you can do</p>
         <div className="lp-grade">
           {RECURSOS.map((r) => (
             <article className="lp-cartao" key={r.titulo}>
@@ -198,7 +194,7 @@ export default function PaginaInicial() {
       </section>
 
       <section className="lp-secao">
-        <p className="secao-titulo">Como funciona</p>
+        <p className="secao-titulo">How scheduling works</p>
         <ol className="lp-passos">
           {PASSOS.map((p, i) => (
             <li key={p.titulo}>
@@ -212,10 +208,9 @@ export default function PaginaInicial() {
 
       <section className="lp-rodape-cta">
         <div>
-          <h2>Comece pela agenda de hoje</h2>
+          <h2>Schedule your first interview</h2>
           <p>
-            Crie a conta em menos de um minuto e adicione o primeiro candidato —
-            o horário já vem pronto.
+            Create an account and add your first candidate. A suggested time will be ready.
           </p>
         </div>
         <div className="lp-acoes">{acoes}</div>
@@ -224,8 +219,7 @@ export default function PaginaInicial() {
       <footer className="lp-rodape">
         <span className="marca">EntrevistaMais</span>
         <span className="lp-rodape-legal">
-          Conta única, dado isolado por recrutador. Android e web com a mesma
-          base.
+          One account that keeps your data private and synced across Android and the web.
         </span>
       </footer>
     </main>

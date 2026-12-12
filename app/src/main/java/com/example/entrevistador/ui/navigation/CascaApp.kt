@@ -43,7 +43,7 @@ fun CascaApp(
                 },
                 actions = {
                     IconButton(onClick = aoSair) {
-                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Sair da conta")
+                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Sign out")
                     }
                 },
             )

@@ -1,5 +1,6 @@
 package com.example.entrevistador.ui.entrevista
 
+import com.example.entrevistador.core.englishRecruitingLabel
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -33,8 +34,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 enum class AbaEntrevista(val rotulo: String) {
-    CURRICULO("Currículo"),
-    ROTEIRO("Roteiro"),
+    CURRICULO("Résumé"),
+    ROTEIRO("Interview guide"),
 }
 
 data class LinhaExperiencia(
@@ -97,7 +98,7 @@ class EntrevistaViewModel(
             val entrevista = entrevistaRepository.buscarPorId(entrevistaId)
             if (entrevista == null) {
                 _estado.update {
-                    it.copy(carregando = false, mensagem = "Entrevista não encontrada.")
+                    it.copy(carregando = false, mensagem = "Interview not found.")
                 }
                 return@launch
             }
@@ -213,15 +214,15 @@ class EntrevistaViewModel(
 
     fun aoAlterarRespostas(valor: String) = _estado.update { it.copy(respostas = valor) }
 
-    fun aprovar() = decidir("Candidato aprovado para a próxima fase.") {
+    fun aprovar() = decidir("Candidate approved for the next stage.") {
         entrevistaRepository.aprovar(it)
     }
 
-    fun reprovar() = decidir("Candidato reprovado.") {
+    fun reprovar() = decidir("Candidate rejected.") {
         entrevistaRepository.reprovar(it)
     }
 
-    fun encerrar() = decidir("Candidato encerrado.") {
+    fun encerrar() = decidir("Candidate closed.") {
         entrevistaRepository.encerrar(it)
     }
 
@@ -236,7 +237,7 @@ class EntrevistaViewModel(
                         emAndamento = false,
                         decorridoMs = 0L,
                         tempoExcedido = false,
-                        mensagem = "Candidato reaberto. Pode ajustar as respostas e iniciar de novo.",
+                        mensagem = "Candidate reopened. You can edit the answers and start again.",
                     )
                 }
             }
@@ -262,7 +263,7 @@ class EntrevistaViewModel(
         val entrevista = _estado.value.entrevista ?: return
         viewModelScope.launch {
             entrevistaRepository.salvarRespostas(entrevista.id, _estado.value.respostas)
-            _estado.update { it.copy(mensagem = "Roteiro salvo.") }
+            _estado.update { it.copy(mensagem = "Interview guide saved.") }
         }
     }
 
@@ -283,7 +284,7 @@ class EntrevistaViewModel(
                 it.copy(
                     curriculoEditando = false,
                     entrevista = entrevistaRepository.buscarPorId(entrevista.id),
-                    mensagem = "Currículo atualizado.",
+                    mensagem = "Résumé updated.",
                 )
             }
         }
@@ -311,7 +312,7 @@ class EntrevistaViewModel(
                     _estado.update {
                         it.copy(
                             entrevista = entrevistaRepository.buscarPorId(entrevista.id),
-                            mensagem = "Currículo anexado.",
+                            mensagem = "Résumé attached.",
                         )
                     }
                 }
@@ -351,9 +352,9 @@ class EntrevistaViewModel(
         }
         resultado
             .onSuccess { arquivo ->
-                PdfExport.compartilhar(context, arquivo, "Currículo de ${entrevista.nome}")
+                PdfExport.compartilhar(context, arquivo, "Résumé for ${entrevista.nome}")
             }
-            .onFailure { _estado.update { estado -> estado.copy(mensagem = "Não foi possível gerar o PDF.") } }
+            .onFailure { _estado.update { estado -> estado.copy(mensagem = "Could not generate the PDF.") } }
     }
 
     fun valorExibido(pergunta: Pergunta): String {
@@ -396,15 +397,15 @@ class EntrevistaViewModel(
     }
 
     fun textoDaVaga(vaga: Vaga): String = listOfNotNull(
-        vaga.empresa.takeIf { it.isNotBlank() }?.let { "Empresa: $it" },
-        vaga.titulo.takeIf { it.isNotBlank() }?.let { "Vaga: $it" },
-        vaga.horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Horário de trabalho: $it" },
-        vaga.tipoContrato.takeIf { it.isNotBlank() }?.let { "Tipo de contrato: $it" },
-        vaga.salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Salário e benefícios: $it" },
-        vaga.tempoExperiencia.takeIf { it.isNotBlank() }?.let { "Tempo de experiência: $it" },
-        vaga.escolaridade.takeIf { it.isNotBlank() }?.let { "Escolaridade: $it" },
-        vaga.exigeHabilitacao.takeIf { it.isNotBlank() }?.let { "Habilitação: $it" },
-        vaga.resumoAtividades.takeIf { it.isNotBlank() }?.let { "Atividades principais: $it" },
+        vaga.empresa.takeIf { it.isNotBlank() }?.let { "Company: $it" },
+        vaga.titulo.takeIf { it.isNotBlank() }?.let { "Job: $it" },
+        vaga.horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Work hours: $it" },
+        vaga.tipoContrato.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Contract type: $it" },
+        vaga.salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Pay and benefits: $it" },
+        vaga.tempoExperiencia.takeIf { it.isNotBlank() }?.let { "Required experience: $it" },
+        vaga.escolaridade.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Education: $it" },
+        vaga.exigeHabilitacao.englishRecruitingLabel().takeIf { it.isNotBlank() }?.let { "Driver’s license: $it" },
+        vaga.resumoAtividades.takeIf { it.isNotBlank() }?.let { "Key responsibilities: $it" },
     ).joinToString("\n")
 
     fun aoAlterarExperiencia(indice: Int, linha: LinhaExperiencia) {

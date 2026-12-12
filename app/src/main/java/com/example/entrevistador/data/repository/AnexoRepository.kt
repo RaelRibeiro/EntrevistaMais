@@ -45,24 +45,24 @@ class AnexoRepository(
 
             context.contentResolver.openInputStream(uri)?.use { entrada ->
                 destino.outputStream().use { saida -> entrada.copyTo(saida) }
-            } ?: return@withContext Resultado.Erro("Não consegui abrir o arquivo.")
+            } ?: return@withContext Resultado.Erro("Could not open the file.")
 
             Resultado.Sucesso(caminho = destino.absolutePath, nomeOriginal = nomeOriginal)
         } catch (e: Exception) {
-            Resultado.Erro("Falha ao salvar o arquivo: ${e.message ?: "erro desconhecido"}")
+            Resultado.Erro("Could not save the file: ${e.message ?: "erro desconhecido"}")
         }
     }
 
     suspend fun enviarParaNuvem(caminhoLocal: String, nomeArquivo: String): String =
         withContext(Dispatchers.IO) {
             val usuario = uid()
-            require(usuario.isNotEmpty()) { "Sem usuário conectado." }
+            require(usuario.isNotEmpty()) { "No user is signed in." }
 
             val arquivo = File(caminhoLocal)
             val bytes = arquivo.readBytes()
             if (bytes.size > TAMANHO_MAXIMO) {
                 throw IllegalStateException(
-                    "Currículo maior que ${TAMANHO_MAXIMO / (1024 * 1024)} MB."
+                    "Résumé exceeds ${TAMANHO_MAXIMO / (1024 * 1024)} MB."
                 )
             }
 
@@ -103,13 +103,13 @@ class AnexoRepository(
 
     suspend fun baixarDaNuvem(caminhoNuvem: String): String = withContext(Dispatchers.IO) {
         val partes = caminhoNuvem.split('/')
-        require(partes.size >= 4 && partes[0] == "usuarios") { "Endereço de currículo inválido." }
+        require(partes.size >= 4 && partes[0] == "usuarios") { "Invalid résumé address." }
         val usuario = partes[1]
         val docId = partes[3].substringBeforeLast('.')
 
         val referencia = colecaoDeCurriculos(usuario).document(docId)
         val documento = referencia.get().await()
-        require(documento.exists()) { "Currículo não encontrado." }
+        require(documento.exists()) { "Résumé not found." }
 
         val documentos = referencia.collection("partes").get().await().documents
 
