@@ -29,12 +29,12 @@ data class EstadoDefinicoes(
 ) {
     val previa: String
         get() {
-            val modelo = paraDefinicoes() ?: return "Complete the fields to preview the schedule."
+            val modelo = paraDefinicoes() ?: return "Preencha os campos para ver a prévia da agenda."
             val horarios = AgendaScheduler.calcularHorarios(
                 modelo,
                 (0 until modelo.quantidadePorDia).map { AgendaScheduler.Candidato(it.toLong(), "") },
             )
-            val ultimo = horarios.lastOrNull() ?: return "No interviews on this day."
+            val ultimo = horarios.lastOrNull() ?: return "Sem entrevistas neste dia."
             return "${horarios.size} entrevista(s), das ${modelo.horarioInicioMinutos.minutosParaHora()} " +
                 "às ${ultimo.fimMinutos.minutosParaHora()}."
         }
@@ -99,14 +99,14 @@ class DefinicoesViewModel(
     }
 
     fun restaurarPadroes() {
-        viewModelScope.launch { salvar(DefinicoesPadrao.PADRAO, avisar = "Defaults restored.") }
+        viewModelScope.launch { salvar(DefinicoesPadrao.PADRAO, avisar = "Valores padrão restaurados.") }
     }
 
     fun salvar() {
         val atual = _estado.value
         val modelo = atual.paraDefinicoes()
         if (modelo == null) {
-            _estado.update { it.copy(erros = it.erros.copy(quantidade = "Enter numbers only.")) }
+            _estado.update { it.copy(erros = it.erros.copy(quantidade = "Use apenas números.")) }
             return
         }
 
@@ -116,7 +116,7 @@ class DefinicoesViewModel(
             return
         }
 
-        viewModelScope.launch { salvar(modelo, avisar = "Settings saved and schedule recalculated.") }
+        viewModelScope.launch { salvar(modelo, avisar = "Definições salvas e agenda reorganizada.") }
     }
 
     private suspend fun salvar(definicoes: DefinicoesPadrao, avisar: String) {
@@ -137,23 +137,23 @@ class DefinicoesViewModel(
 
     private fun validar(d: DefinicoesPadrao): ErrosDefinicoes = ErrosDefinicoes(
         almocoInicio = if (d.almocoFimMinutos <= d.almocoInicioMinutos) {
-            "The lunch break must have a positive duration."
+            "O almoço precisa ter duração positiva."
         } else {
             null
         },
-        almocoFim = if (d.almocoFimMinutos <= d.almocoInicioMinutos) "Invalid lunch end time." else null,
+        almocoFim = if (d.almocoFimMinutos <= d.almocoInicioMinutos) "Fim do almoço inválido." else null,
         quantidade = if (d.quantidadePorDia !in DefinicoesPadrao.QUANTIDADE_MIN..DefinicoesPadrao.QUANTIDADE_MAX) {
-            "Use a value from ${DefinicoesPadrao.QUANTIDADE_MIN} to ${DefinicoesPadrao.QUANTIDADE_MAX}."
+            "Entre ${DefinicoesPadrao.QUANTIDADE_MIN} e ${DefinicoesPadrao.QUANTIDADE_MAX}."
         } else {
             null
         },
         duracao = if (d.duracaoMinutos !in DefinicoesPadrao.DURACAO_MIN..DefinicoesPadrao.DURACAO_MAX) {
-            "Use a value from ${DefinicoesPadrao.DURACAO_MIN} to ${DefinicoesPadrao.DURACAO_MAX} minutes."
+            "Entre ${DefinicoesPadrao.DURACAO_MIN} e ${DefinicoesPadrao.DURACAO_MAX} minutos."
         } else {
             null
         },
         intervalo = if (d.intervaloMinutos < 0 || d.intervaloMinutos > DefinicoesPadrao.INTERVALO_MAX) {
-            "Use a value from 0 to ${DefinicoesPadrao.INTERVALO_MAX} minutes."
+            "Entre 0 e ${DefinicoesPadrao.INTERVALO_MAX} minutos."
         } else {
             null
         },

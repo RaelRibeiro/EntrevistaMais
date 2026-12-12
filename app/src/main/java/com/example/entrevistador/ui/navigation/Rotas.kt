@@ -38,10 +38,10 @@ data class ItemMenu(
 )
 
 val MENU_PRINCIPAL = listOf(
-    ItemMenu(Rotas.AGENDA, "Schedule", Icons.Filled.EventNote),
-    ItemMenu(Rotas.VAGAS, "Jobs", Icons.Filled.Work),
-    ItemMenu(Rotas.DEFINICOES, "Settings", Icons.Filled.Tune),
-    ItemMenu(Rotas.ROTEIRO, "Interview guide", Icons.AutoMirrored.Filled.List),
+    ItemMenu(Rotas.AGENDA, "Agenda", Icons.Filled.EventNote),
+    ItemMenu(Rotas.VAGAS, "Vagas", Icons.Filled.Work),
+    ItemMenu(Rotas.DEFINICOES, "Definições", Icons.Filled.Tune),
+    ItemMenu(Rotas.ROTEIRO, "Roteiro", Icons.AutoMirrored.Filled.List),
 )
 
 val ICONE_VOLTAR = Icons.AutoMirrored.Filled.ArrowBack

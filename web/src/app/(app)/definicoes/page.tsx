@@ -25,13 +25,13 @@ export default function PaginaDefinicoes() {
 
   return (
     <div>
-      <h1 className="titulo">Settings</h1>
+      <h1 className="titulo">Definições</h1>
       <p className="subtitulo">
-        Control how the web and Android apps calculate candidate time slots.
+        Como a agenda calcula os horários dos candidatos, no app e no site.
       </p>
 
       <div className="cartao">
-        <label className="secao-titulo">Start time</label>
+        <label className="secao-titulo">Horário de início</label>
         <input
           className="campo"
           type="time"
@@ -39,7 +39,7 @@ export default function PaginaDefinicoes() {
           onChange={(e) => alterarHora('horarioInicioMinutos', e.target.value)}
         />
 
-        <label className="secao-titulo">Lunch break</label>
+        <label className="secao-titulo">Almoço</label>
         <div style={{ display: 'flex', gap: 10 }}>
           <input
             className="campo"
@@ -55,7 +55,7 @@ export default function PaginaDefinicoes() {
           />
         </div>
 
-        <label className="secao-titulo">Interview length (minutes)</label>
+        <label className="secao-titulo">Duração por entrevista (minutos)</label>
         <input
           className="campo"
           type="number"
@@ -67,7 +67,7 @@ export default function PaginaDefinicoes() {
           }
         />
 
-        <label className="secao-titulo">Break between interviews (minutes)</label>
+        <label className="secao-titulo">Intervalo entre entrevistas (minutos)</label>
         <input
           className="campo"
           type="number"
@@ -79,7 +79,7 @@ export default function PaginaDefinicoes() {
           }
         />
 
-        <label className="secao-titulo">Daily interview limit</label>
+        <label className="secao-titulo">Quantidade por dia</label>
         <input
           className="campo"
           type="number"
@@ -93,13 +93,14 @@ export default function PaginaDefinicoes() {
 
         <div className="acoes">
           <button className="botao" onClick={salvar}>
-            Save settings
+            Salvar definições
           </button>
         </div>
       </div>
 
       <p className="dica">
-        The day’s schedule uses these settings whenever a candidate is added, removed, or moved.
+        Toda vez que um candidato é adicionado, removido ou reordenado, a agenda
+        é recalculada com estes valores.
       </p>
     </div>
   );

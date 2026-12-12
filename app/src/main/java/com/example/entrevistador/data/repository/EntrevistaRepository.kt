@@ -45,31 +45,31 @@ class EntrevistaRepository(
 
         inicioMinutos: Int? = null,
     ): Resultado {
-        if (nome.isBlank()) return Resultado.Erro("Enter the candidate’s name.")
+        if (nome.isBlank()) return Resultado.Erro("Informe o nome do candidato.")
         if (telefone.isNotBlank() && telefone.filter(Char::isDigit).length < 10) {
-            return Resultado.Erro("Enter the complete phone number, including the area code.")
+            return Resultado.Erro("Telefone incompleto — inclua o DDD.")
         }
         if (tipoCurriculo == TipoCurriculo.RESUMO && resumoCurriculo.isBlank()) {
-            return Resultado.Erro("Write a résumé summary or attach a PDF or image.")
+            return Resultado.Erro("Escreva um resumo do currículo ou anexe um PDF/imagem.")
         }
         if (tipoCurriculo != TipoCurriculo.RESUMO && caminhoCurriculo.isBlank()) {
-            return Resultado.Erro("Attach the résumé file.")
+            return Resultado.Erro("Anexe o arquivo do currículo.")
         }
 
         val definicoes = definicoesRepository.obter()
         val existentes = dao.listarPorData(data)
         if (existentes.size >= definicoes.quantidadePorDia) {
             return Resultado.Erro(
-                "The day already has ${definicoes.quantidadePorDia} interviews, which is the daily limit."
+                "O dia já tem ${definicoes.quantidadePorDia} entrevistas, que é o limite definido."
             )
         }
 
         if (inicioMinutos != null) {
             if (inicioMinutos !in 0 until AgendaScheduler.MINUTOS_NO_DIA) {
-                return Resultado.Erro("Invalid time.")
+                return Resultado.Erro("Horário inválido.")
             }
             if (inicioMinutos + definicoes.duracaoMinutos >= AgendaScheduler.MINUTOS_NO_DIA) {
-                return Resultado.Erro("An interview starting at this time cannot finish before midnight.")
+                return Resultado.Erro("A entrevista não cabe antes da meia-noite com esse horário.")
             }
         }
 
@@ -110,9 +110,9 @@ class EntrevistaRepository(
     }
 
     suspend fun remover(id: Long): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before removing it.")
+            return Resultado.Erro("Finalize a entrevista em andamento antes de removê-la.")
         }
         formularioRepository.apagarDadosDaEntrevista(id)
         dao.excluirPorId(id)
@@ -125,15 +125,15 @@ class EntrevistaRepository(
     suspend fun moverParaBaixo(id: Long): Resultado = mover(id, delta = 1)
 
     suspend fun alterarHorario(id: Long, novoInicioMinutos: Int): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("The time of an ongoing interview cannot be changed.")
+            return Resultado.Erro("Não é possível mudar o horário de uma entrevista em andamento.")
         }
         if (novoInicioMinutos !in 0 until AgendaScheduler.MINUTOS_NO_DIA) {
-            return Resultado.Erro("Invalid time.")
+            return Resultado.Erro("Horário inválido.")
         }
         if (novoInicioMinutos + entrevista.duracaoMinutos >= AgendaScheduler.MINUTOS_NO_DIA) {
-            return Resultado.Erro("An interview starting at this time cannot finish before midnight.")
+            return Resultado.Erro("A entrevista não cabe antes da meia-noite com esse horário.")
         }
 
         val dia = entrevista.data
@@ -147,14 +147,14 @@ class EntrevistaRepository(
         dao.atualizar(entrevista.copy(inicioMinutos = novoInicioMinutos, inicioManual = true))
 
         return if (choca) {
-            Resultado.Aviso("Time updated, but it overlaps with ${conflito!!.nome}.")
+            Resultado.Aviso("Horário alterado, mas choca com ${conflito!!.nome}.")
         } else {
             Resultado.Ok
         }
     }
 
     suspend fun voltarAoHorarioPadrao(id: Long): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (!entrevista.inicioManual) return Resultado.Ok
         dao.atualizar(entrevista.copy(inicioManual = false))
         recalcular(entrevista.data)
@@ -162,9 +162,9 @@ class EntrevistaRepository(
     }
 
     suspend fun iniciar(id: Long, agora: Instant = Instant.now()): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.CONCLUIDA) {
-            return Resultado.Erro("This interview is already complete.")
+            return Resultado.Erro("Esta entrevista já foi concluída.")
         }
 
         if (entrevista.status == StatusEntrevista.CANCELADA ||
@@ -172,7 +172,7 @@ class EntrevistaRepository(
             entrevista.status.decidido ||
             entrevista.status == StatusEntrevista.ENCERRADA
         ) {
-            return Resultado.Erro("Reopen the interview before starting it.")
+            return Resultado.Erro("Reabra a entrevista antes de iniciá-la.")
         }
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) return Resultado.Ok
 
@@ -181,9 +181,9 @@ class EntrevistaRepository(
     }
 
     suspend fun finalizar(id: Long, agora: Instant = Instant.now()): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.ENCERRADA) {
-            return Resultado.Erro("Reopen the closed interview before finishing it again.")
+            return Resultado.Erro("Reabra a entrevista encerrada para finalizá-la de novo.")
         }
 
         dao.atualizar(
@@ -206,27 +206,27 @@ class EntrevistaRepository(
     suspend fun reprovar(id: Long): Resultado = decidir(id, StatusEntrevista.REPROVADO)
 
     private suspend fun decidir(id: Long, status: StatusEntrevista): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before recording a decision.")
+            return Resultado.Erro("Finalize a entrevista antes de decidir.")
         }
         if (entrevista.status != StatusEntrevista.CONCLUIDA &&
             entrevista.status != StatusEntrevista.APROVADO &&
             entrevista.status != StatusEntrevista.REPROVADO
         ) {
-            return Resultado.Erro("Complete the interview before recording a decision.")
+            return Resultado.Erro("Só é possível decidir depois de concluir a entrevista.")
         }
         dao.atualizar(entrevista.copy(status = status))
         return Resultado.Ok
     }
 
     suspend fun encerrar(id: Long): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before closing it.")
+            return Resultado.Erro("Finalize a entrevista antes de encerrá-la.")
         }
         if (!entrevista.status.encerravel) {
-            return Resultado.Erro("Only evaluated candidates can be closed.")
+            return Resultado.Erro("Só é possível encerrar candidatos já avaliados.")
         }
         dao.atualizar(entrevista.copy(status = StatusEntrevista.ENCERRADA))
         return Resultado.Ok
@@ -242,9 +242,9 @@ class EntrevistaRepository(
     }
 
     suspend fun reabrir(id: Long): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before reopening it.")
+            return Resultado.Erro("Finalize a entrevista antes de reabrí-la.")
         }
 
         dao.atualizar(
@@ -258,41 +258,41 @@ class EntrevistaRepository(
     }
 
     suspend fun voltarParaConcluida(id: Long): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before changing the decision.")
+            return Resultado.Erro("Finalize a entrevista antes de alterar a decisão.")
         }
         if (entrevista.status != StatusEntrevista.APROVADO &&
             entrevista.status != StatusEntrevista.REPROVADO &&
             entrevista.status != StatusEntrevista.ENCERRADA
         ) {
-            return Resultado.Erro("This interview does not have a decision yet.")
+            return Resultado.Erro("Esta entrevista ainda não tem decisão.")
         }
         dao.atualizar(entrevista.copy(status = StatusEntrevista.CONCLUIDA))
         return Resultado.Ok
     }
 
     private suspend fun alterarStatusSimples(id: Long, status: StatusEntrevista): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("Finish the interview before changing its status.")
+            return Resultado.Erro("Finalize a entrevista antes de alterar o status.")
         }
 
         if (entrevista.status.encerravel && status != StatusEntrevista.ENCERRADA) {
-            return Resultado.Erro("Reopen the interview before changing its status.")
+            return Resultado.Erro("Reabra a entrevista antes de alterar o status.")
         }
         dao.atualizar(entrevista.copy(status = status))
         return Resultado.Ok
     }
 
     suspend fun salvarRespostas(id: Long, respostas: String): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         dao.atualizar(entrevista.copy(respostasRoteiro = respostas))
         return Resultado.Ok
     }
 
     suspend fun salvarCurriculo(id: Long, curriculo: String): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         dao.atualizar(entrevista.copy(curriculo = curriculo, tipoCurriculo = TipoCurriculo.RESUMO))
         return Resultado.Ok
     }
@@ -303,7 +303,7 @@ class EntrevistaRepository(
         caminho: String,
         nomeArquivo: String,
     ): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         dao.atualizar(
             entrevista.copy(
                 tipoCurriculo = tipoCurriculo,
@@ -315,7 +315,7 @@ class EntrevistaRepository(
     }
 
     suspend fun definirVaga(id: Long, vagaId: Long?): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         dao.atualizar(entrevista.copy(vagaId = vagaId))
         return Resultado.Ok
     }
@@ -325,9 +325,9 @@ class EntrevistaRepository(
     }
 
     private suspend fun mover(id: Long, delta: Int): Resultado {
-        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Interview not found.")
+        val entrevista = dao.buscarPorId(id) ?: return Resultado.Erro("Entrevista não encontrada.")
         if (entrevista.status == StatusEntrevista.EM_ANDAMENTO) {
-            return Resultado.Erro("An ongoing interview cannot be reordered.")
+            return Resultado.Erro("Não é possível reordenar uma entrevista em andamento.")
         }
 
         val doDia = dao.listarPorData(entrevista.data).sortedBy { it.ordem }

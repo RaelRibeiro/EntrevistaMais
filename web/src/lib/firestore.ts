@@ -71,35 +71,35 @@ export const DEFINICOES_PADRAO: Definicoes = {
 };
 
 export const ROTEIRO_PADRAO_INICIAL = [
-  { titulo: "Identification", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Date and time", tipo: 'TEXTO', dica: '', respostaAutomatica: 'DIA_E_HORA' },
-  { titulo: "Name", tipo: 'TEXTO', dica: '', respostaAutomatica: 'NOME_CANDIDATO' },
-  { titulo: "How did you find this job?", tipo: 'TEXTO', dica: "Referral, job board, or other source", respostaAutomatica: 'NENHUMA' },
-  { titulo: "Personal information", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Age", tipo: 'NUMERO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Education", tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Do you have a driver’s license?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Are you married?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "What does your spouse do for work?", tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Do you have children?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "How many children do you have?", tipo: 'NUMERO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Housing and family", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Are you from Barbacena?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Which neighborhood do you live in?", tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Who do you currently live with?", tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "How would you describe your relationship with your family?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Health", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Do you take any medication, drink alcohol, or smoke?", tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Have you been hospitalized in the past few years?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Are you currently working?", tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Interpersonal skills", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "How do you work with a team?", tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Compensation", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "What was your last salary and what compensation are you looking for?", tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Work experience", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Describe where you worked, how long you stayed, and why you left.", tipo: 'TABELA_EXPERIENCIAS', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Job details", tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
-  { titulo: "Work hours, pay and benefits, required experience, education, driver’s license, and key responsibilities", tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'DADOS_DA_VAGA' },
+  { titulo: 'Identificação', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Dia e Horário', tipo: 'TEXTO', dica: '', respostaAutomatica: 'DIA_E_HORA' },
+  { titulo: 'Nome', tipo: 'TEXTO', dica: '', respostaAutomatica: 'NOME_CANDIDATO' },
+  { titulo: 'Onde viu a vaga', tipo: 'TEXTO', dica: 'Indicação, site de vagas, indicação de amigo...', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Dados pessoais', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Idade', tipo: 'NUMERO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Escolaridade', tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Tem habilitação?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'É casado?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Qual a profissão do marido/esposa?', tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Tem filhos?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Quantos filhos?', tipo: 'NUMERO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Moradia e família', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'É daqui de Barbacena mesmo?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Mora em qual bairro?', tipo: 'TEXTO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Com quem mora atualmente?', tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'E a relação familiar é boa?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Saúde', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Faz o uso de alguma medicação, bebida ou cigarro?', tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Já esteve internado(a) nos últimos anos?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Está trabalhando em algo atualmente?', tipo: 'SIM_NAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Relacionamento interpessoal', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Relacionamento com a equipe (interpessoal)', tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Remuneração', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Qual seu último salário? Qual sua pretensão salarial?', tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Experiência profissional', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Gostaria que você falasse agora dos locais onde trabalhou, por quanto tempo e o porquê de ter saído', tipo: 'TABELA_EXPERIENCIAS', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Informações da vaga', tipo: 'SECAO', dica: '', respostaAutomatica: 'NENHUMA' },
+  { titulo: 'Horário de trabalho, salário e benefícios, tempo de experiência, escolaridade, habilitação e atividades principais', tipo: 'TEXTO_LONGO', dica: '', respostaAutomatica: 'DADOS_DA_VAGA' },
 ] as const;
 
 export async function garantirRoteiroPadrao(uid: string): Promise<void> {
@@ -120,8 +120,8 @@ export async function garantirRoteiroPadrao(uid: string): Promise<void> {
   } else {
     roteiroId = novoId();
     await setDoc(documentos(uid).roteiro(String(roteiroId)), {
-      titulo: "Interview guide",
-      conteudo: "Default interview guide",
+      titulo: 'Roteiro de Entrevista',
+      conteudo: 'Roteiro de entrevista padrão',
       ordem: 0,
       padrao: true,
       vagaId: null,
@@ -203,7 +203,7 @@ export async function anexarCurriculo(
   const bytes = new Uint8Array(await arquivo.arrayBuffer());
   if (bytes.length > TAMANHO_MAXIMO) {
     throw new Error(
-      `Résumé exceeds ${TAMANHO_MAXIMO / (1024 * 1024)} MB.`,
+      `Currículo maior que ${TAMANHO_MAXIMO / (1024 * 1024)} MB.`,
     );
   }
 
@@ -232,11 +232,11 @@ export async function anexarCurriculo(
 
 export async function urlDoCurriculo(caminho: string): Promise<string> {
   const partes = partesDoCaminho(caminho);
-  if (!partes) throw new Error("Invalid résumé address.");
+  if (!partes) throw new Error('Endereço de currículo inválido.');
 
   const referencia = colecaoDeCurriculos(partes.uid, partes.docId);
   const documento = await getDoc(referencia);
-  if (!documento.exists()) throw new Error("Résumé not found.");
+  if (!documento.exists()) throw new Error('Currículo não encontrado.');
 
   const peca = await getDocs(query(collection(referencia, 'partes')));
   const texto = peca.docs.map((item) => String(item.data().dados ?? '')).join('');
@@ -413,15 +413,15 @@ export async function adicionarEntrevista(
   const resumo = dados.curriculo?.trim() ?? '';
   const tipoCurriculo = dados.tipoCurriculo ?? TipoCurriculoEnum.RESUMO;
 
-  if (!nome) throw new Error("Enter the candidate’s name.");
+  if (!nome) throw new Error('Informe o nome do candidato.');
   if (telefone && telefone.replace(/\D/g, '').length < 10) {
-    throw new Error("Enter the complete phone number, including the area code.");
+    throw new Error('Telefone incompleto — inclua o DDD.');
   }
   if (tipoCurriculo === TipoCurriculoEnum.RESUMO && !resumo) {
-    throw new Error("Write a résumé summary or attach a PDF or image.");
+    throw new Error('Escreva um resumo do currículo ou anexe um PDF/imagem.');
   }
   if (tipoCurriculo !== TipoCurriculoEnum.RESUMO && !dados.caminhoCurriculo) {
-    throw new Error("Attach the résumé file.");
+    throw new Error('Anexe o arquivo do currículo.');
   }
 
   const definicoes = await lerDefinicoes(uid);
@@ -433,15 +433,15 @@ export async function adicionarEntrevista(
     .sort((a, b) => a.ordem - b.ordem);
 
   if (lista.length >= definicoes.quantidadePorDia) {
-    throw new Error(`The day already has ${definicoes.quantidadePorDia} interviews, which is the daily limit.`);
+    throw new Error(`O dia já tem ${definicoes.quantidadePorDia} entrevistas, que é o limite definido.`);
   }
 
   if (dados.inicioMinutos !== undefined && dados.inicioMinutos !== null) {
     if (dados.inicioMinutos < 0 || dados.inicioMinutos >= MINUTOS_NO_DIA) {
-      throw new Error("Invalid time.");
+      throw new Error('Horário inválido.');
     }
     if (dados.inicioMinutos + definicoes.duracaoMinutos >= MINUTOS_NO_DIA) {
-      throw new Error("An interview starting at this time cannot finish before midnight.");
+      throw new Error('A entrevista não cabe antes da meia-noite com esse horário.');
     }
   }
 
@@ -645,7 +645,7 @@ export async function alterarHorario(
 ): Promise<string | null> {
   const snapEntrevista = await getDoc(documentos(uid).entrevista(id));
   const entrevista = snapEntrevista.data();
-  if (!entrevista) return "Interview not found.";
+  if (!entrevista) return 'Entrevista não encontrada.';
 
   const consulta = await getDocs(colecoes(uid).entrevistas);
   const mesmaData = consulta.docs
@@ -664,7 +664,7 @@ export async function alterarHorario(
     inicioManual: true,
   });
 
-  return choca ? `Time updated, but it overlaps with ${choca.nome}.` : null;
+  return choca ? `Horário alterado, mas choca com ${choca.nome}.` : null;
 }
 
 export async function voltarAoHorarioCalculado(uid: string, id: string): Promise<void> {

@@ -5,16 +5,16 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 enum class StatusEntrevista(val rotulo: String) {
-    AGENDADA("Scheduled"),
-    EM_ANDAMENTO("In progress"),
-    CONCLUIDA("Completed"),
-    CANCELADA("Canceled"),
-    NAO_COMPARECEU("No-show"),
+    AGENDADA("Agendada"),
+    EM_ANDAMENTO("Em andamento"),
+    CONCLUIDA("Concluída"),
+    CANCELADA("Cancelada"),
+    NAO_COMPARECEU("Não compareceu"),
 
-    APROVADO("Approved"),
-    REPROVADO("Rejected"),
+    APROVADO("Aprovado"),
+    REPROVADO("Reprovado"),
 
-    ENCERRADA("Closed"),
+    ENCERRADA("Encerrada"),
     ;
 
     val decidido: Boolean

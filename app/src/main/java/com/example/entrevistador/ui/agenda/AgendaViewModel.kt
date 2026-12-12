@@ -31,8 +31,8 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 enum class ModoCurriculo(val rotulo: String) {
-    RESUMO("Summary"),
-    ANEXO("Attach a PDF or image"),
+    RESUMO("Resumo"),
+    ANEXO("Anexar PDF ou imagem"),
 }
 
 data class EstadoAgenda(
@@ -244,7 +244,7 @@ class AgendaViewModel(
     fun adicionarCandidato() {
         val formulario = _formulario.value
         if (formulario.nome.isBlank()) {
-            _formulario.update { it.copy(erroNome = "Enter the candidate’s name.") }
+            _formulario.update { it.copy(erroNome = "Informe o nome do candidato.") }
             return
         }
 
@@ -275,9 +275,9 @@ class AgendaViewModel(
                 is EntrevistaRepository.Resultado.Sucesso -> {
                     _formulario.value = Formulario()
                     _mensagem.value = if (formulario.horarioManual) {
-                        "Candidate added at the chosen time."
+                        "Candidato adicionado com o horário escolhido."
                     } else {
-                        "Candidate added and time reserved automatically."
+                        "Candidato adicionado e horário reservado automaticamente."
                     }
                 }
 
@@ -297,47 +297,47 @@ class AgendaViewModel(
                     if (resultado.caminhoCurriculo.isNotBlank()) {
                         anexoRepository.apagar(resultado.caminhoCurriculo)
                     }
-                    "Candidate removed and schedule recalculated."
+                    "Candidato removido e horários reajustados."
                 }
 
-                else -> "Candidate removed and schedule recalculated."
+                else -> "Candidato removido e horários reajustados."
             }
         }
     }
 
-    fun moverParaCima(id: Long) = executar("Order updated.") {
+    fun moverParaCima(id: Long) = executar("Ordem atualizada.") {
         entrevistaRepository.moverParaCima(id)
     }
 
-    fun moverParaBaixo(id: Long) = executar("Order updated.") {
+    fun moverParaBaixo(id: Long) = executar("Ordem atualizada.") {
         entrevistaRepository.moverParaBaixo(id)
     }
 
-    fun marcarNaoCompareceu(id: Long) = executar("Marked as a no-show.") {
+    fun marcarNaoCompareceu(id: Long) = executar("Marcado como não compareceu.") {
         entrevistaRepository.marcarNaoCompareceu(id)
     }
 
-    fun cancelar(id: Long) = executar("Interview canceled.") {
+    fun cancelar(id: Long) = executar("Entrevista cancelada.") {
         entrevistaRepository.cancelar(id)
     }
 
-    fun reabrir(id: Long) = executar("Interview reopened.") {
+    fun reabrir(id: Long) = executar("Entrevista reaberta.") {
         entrevistaRepository.reabrir(id)
     }
 
-    fun voltarParaConcluida(id: Long) = executar("Decision undone.") {
+    fun voltarParaConcluida(id: Long) = executar("Decisão desfeita.") {
         entrevistaRepository.voltarParaConcluida(id)
     }
 
-    fun aprovar(id: Long) = executar("Candidate approved for the next stage.") {
+    fun aprovar(id: Long) = executar("Candidato aprovado para a próxima fase.") {
         entrevistaRepository.aprovar(id)
     }
 
-    fun reprovar(id: Long) = executar("Candidate rejected.") {
+    fun reprovar(id: Long) = executar("Candidato reprovado.") {
         entrevistaRepository.reprovar(id)
     }
 
-    fun encerrar(id: Long) = executar("Candidate closed.") {
+    fun encerrar(id: Long) = executar("Candidato encerrado.") {
         entrevistaRepository.encerrar(id)
     }
 
@@ -345,9 +345,9 @@ class AgendaViewModel(
         viewModelScope.launch {
             val quantidade = entrevistaRepository.encerrarAvaliadosDoDia(_data.value)
             _mensagem.value = if (quantidade == 0) {
-                "No evaluated candidates to close."
+                "Nenhum candidato avaliado para encerrar."
             } else if (quantidade == 1) {
-                "One candidate closed."
+                "1 candidato encerrado."
             } else {
                 "$quantidade candidatos encerrados."
             }
@@ -396,13 +396,13 @@ class AgendaViewModel(
         val id = atual.entrevistaId ?: return
         val minutos = atual.hora * 60 + atual.minuto
         _horario.update { it.copy(aberto = false) }
-        executar("Time updated.") {
+        executar("Horário alterado.") {
             entrevistaRepository.alterarHorario(id, minutos)
         }
     }
 
     fun voltarAoHorarioCalculado(id: Long) {
-        executar("Calculated time restored.") {
+        executar("Horário voltou ao cálculo automático.") {
             entrevistaRepository.voltarAoHorarioPadrao(id)
         }
     }
@@ -415,7 +415,7 @@ class AgendaViewModel(
         viewModelScope.launch {
             val entrevista = entrevistaRepository.buscarPorId(id)
             if (entrevista == null) {
-                _mensagem.value = "Candidate not found."
+                _mensagem.value = "Candidato não encontrado."
                 return@launch
             }
             val resultado = runCatching {
@@ -427,9 +427,9 @@ class AgendaViewModel(
             }
             resultado
                 .onSuccess { arquivo ->
-                    PdfExport.compartilhar(context, arquivo, "Résumé for ${entrevista.nome}")
+                    PdfExport.compartilhar(context, arquivo, "Currículo de ${entrevista.nome}")
                 }
-                .onFailure { _mensagem.value = "Could not generate the PDF." }
+                .onFailure { _mensagem.value = "Não foi possível gerar o PDF." }
         }
     }
 
@@ -441,9 +441,9 @@ class AgendaViewModel(
             }
             resultado
                 .onSuccess { arquivo ->
-                    PdfExport.compartilhar(context, arquivo, "Schedule for ${atual.data}")
+                    PdfExport.compartilhar(context, arquivo, "Agenda de ${atual.data}")
                 }
-                .onFailure { _mensagem.value = "Could not generate the PDF." }
+                .onFailure { _mensagem.value = "Não foi possível gerar o PDF." }
         }
     }
 

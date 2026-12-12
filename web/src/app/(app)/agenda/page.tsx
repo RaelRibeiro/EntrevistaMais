@@ -80,7 +80,7 @@ export default function PaginaAgenda() {
   }, [imprimindo]);
 
   const exportarPdf = () => {
-    setGeradoEm(new Date().toLocaleString("en-US"));
+    setGeradoEm(new Date().toLocaleString('pt-BR'));
     setImprimindo(true);
   };
 
@@ -105,7 +105,7 @@ export default function PaginaAgenda() {
 
   const categorias = Array.from(
     new Set(entrevistas.map((e) => e.categoria).filter(Boolean)),
-  ).sort((a, b) => a.localeCompare(b, "en-US"));
+  ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   const termo = busca.trim().toLowerCase();
   const visiveis = semEncerradas.filter((e) => {
@@ -134,7 +134,7 @@ export default function PaginaAgenda() {
         try {
           anexo = await anexarCurriculo(uid, arquivo);
         } catch {
-          setErro("Could not upload the résumé. Please try again.");
+          setErro('Currículo não pôde ser enviado — tente de novo.');
           return;
         }
       }
@@ -162,7 +162,7 @@ export default function PaginaAgenda() {
       setHorarioCalculado(null);
       setFormAberto(false);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Could not reserve the time slot.");
+      setErro(e instanceof Error ? e.message : 'Não foi possível reservar o horário.');
     } finally {
       setSalvando(false);
     }
@@ -174,7 +174,7 @@ export default function PaginaAgenda() {
         <button
           className="icone-botao"
           onClick={() => setData(somarDias(data, -1))}
-          title="Previous day"
+          title="Dia anterior"
         >
           ‹
         </button>
@@ -191,7 +191,7 @@ export default function PaginaAgenda() {
         <button
           className="icone-botao"
           onClick={() => setData(somarDias(data, 1))}
-          title="Next day"
+          title="Próximo dia"
         >
           ›
         </button>
@@ -212,14 +212,14 @@ export default function PaginaAgenda() {
           />
         </div>
         <span className="dica" style={{ margin: 0, whiteSpace: 'nowrap' }}>
-          {entrevistas.length} of {vagas.length}
+          {entrevistas.length} de {vagas.length}
         </span>
         <button className="botao botao-texto" onClick={() => setData(hojeIso())}>
-          Today
+          Hoje
         </button>
         {entrevistas.length > 0 && (
           <button className="botao botao-texto" onClick={exportarPdf}>
-            Export PDF
+            Exportar PDF
           </button>
         )}
       </div>
@@ -232,8 +232,8 @@ export default function PaginaAgenda() {
               onClick={() => setConfirmarEncerramento(true)}
             >
               {encerraveis === 1
-                ? "Close 1 reviewed candidate"
-                : `Close ${encerraveis} reviewed candidates`}
+                ? 'Encerrar 1 avaliado'
+                : `Encerrar ${encerraveis} avaliados`}
             </button>
           )}
           {encerradas > 0 && (
@@ -242,8 +242,8 @@ export default function PaginaAgenda() {
               onClick={() => setMostrarEncerradas((v) => !v)}
             >
               {mostrarEncerradas
-                ? "Hide closed candidates"
-                : `Show ${encerradas} closed candidates`}
+                ? 'Ocultar encerrados'
+                : `Ver ${encerradas} encerrados`}
             </button>
           )}
         </div>
@@ -254,7 +254,7 @@ export default function PaginaAgenda() {
           <input
             className="campo filtro-busca"
             type="search"
-            placeholder="Search by name"
+            placeholder="Buscar por nome"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
           />
@@ -265,7 +265,7 @@ export default function PaginaAgenda() {
                 className={`chip ${filtroCategoria === '' ? 'selecionado' : ''}`}
                 onClick={() => setFiltroCategoria('')}
               >
-                All categories
+                Todas
               </button>
               {categorias.map((c) => (
                 <button
@@ -285,8 +285,8 @@ export default function PaginaAgenda() {
       {visiveis.length === 0 && (
         <p className="dica" style={{ marginTop: 18 }}>
           {filtrando
-            ? "No candidates match this filter on this day"
-            : "No interviews on this day"}
+            ? 'Nenhum candidato com esse filtro neste dia'
+            : 'Nenhuma entrevista neste dia'}
         </p>
       )}
 
@@ -308,7 +308,7 @@ export default function PaginaAgenda() {
           aoEncerrar={() => atualizarStatus(uid, e.id, 'ENCERRADA')}
           aoAlterarHorario={() => {
             const hora = prompt(
-              `Change the time for ${e.nome} (HH:MM). The suggested schedule will no longer change this candidate’s time.`,
+              `Alterar horário de ${e.nome} (HH:MM). O horário dele deixa de ser automático.`,
               minutosParaHora(e.inicioMinutos),
             );
             if (!hora) return;
@@ -326,21 +326,22 @@ export default function PaginaAgenda() {
 
       {!formAberto && (
         <button className="botao" style={{ width: '100%' }} onClick={abrirFormulario}>
-          Add candidate
+          Adicionar candidato
         </button>
       )}
 
       {formAberto && (
         <div className="fundo-dialogo">
           <div className="dialogo">
-            <strong>New candidate</strong>
+            <strong>Novo candidato</strong>
             <p className="dica">
-              The time is based on the daily schedule. You can change it here if needed.
+              O horário já vem calculado pela ordem do dia. Se precisar de outro, é só
+              trocar aqui.
             </p>
 
             {horarioCalculado === null ? (
               <p className="erro" style={{ margin: '0 0 10px' }}>
-                No slots left today
+                Dia cheio
               </p>
             ) : (
               <>
@@ -382,7 +383,7 @@ export default function PaginaAgenda() {
                       className="botao botao-texto"
                       onClick={() => setHoraManual(horarioCalculado)}
                     >
-                      Use suggested time
+                      Usar o calculado
                     </button>
                   )}
                 </div>
@@ -390,7 +391,7 @@ export default function PaginaAgenda() {
             )}
 
 <label className="rotulo">
-              Name
+              Nome
               <input
                 className="campo"
                 name="candidato_nome"
@@ -400,7 +401,7 @@ export default function PaginaAgenda() {
               />
             </label>
             <label className="rotulo">
-              Phone number
+              Telefone
               <input
                 className="campo"
                 name="candidato_telefone"
@@ -416,24 +417,24 @@ export default function PaginaAgenda() {
                 className={modoCurriculo === 'RESUMO' ? 'selecionado' : ''}
                 onClick={() => setModoCurriculo('RESUMO')}
               >
-                Summary
+                Resumo
               </button>
               <button
                 type="button"
                 className={modoCurriculo === 'ANEXO' ? 'selecionado' : ''}
                 onClick={() => setModoCurriculo('ANEXO')}
               >
-                Attach
+                Anexar
               </button>
             </div>
 
             <label className="rotulo">
-              Category
+              Categoria
               <input
                 className="campo"
                 name="candidato_categoria"
                 list="categorias-existentes"
-                placeholder="Optional, for example Sales or Internship"
+                placeholder="Opcional — ex.: Comercial, Estágio"
                 {...SEM_AUTOFILL}
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value)}
@@ -449,13 +450,13 @@ export default function PaginaAgenda() {
 
             {modoCurriculo === 'RESUMO' ? (
               <label className="rotulo">
-                Résumé summary
+                Resumo do currículo
                 <textarea
                   className="campo"
                   rows={3}
                   name="candidato_resumo"
                   {...SEM_AUTOFILL}
-                  placeholder="Candidate’s education, experience, and goals."
+                  placeholder="Formação, experiência e objetivo do candidato."
                   value={resumoCurriculo}
                   onChange={(e) => setResumoCurriculo(e.target.value)}
                 />
@@ -468,13 +469,13 @@ export default function PaginaAgenda() {
                   className="botao botao-texto"
                   onClick={() => setArquivo(null)}
                 >
-                  Replace
+                  Trocar
                 </button>
               </div>
             ) : (
               <>
                 <label className="botao botao-secundario" style={{ width: '100%' }}>
-                  Choose PDF or image
+                  Escolher PDF ou imagem
                   <input
                     type="file"
                     accept=".pdf,image/*"
@@ -483,20 +484,20 @@ export default function PaginaAgenda() {
                   />
                 </label>
                 <p className="dica" style={{ margin: '6px 0 0' }}>
-                  The file is stored with the candidate’s record.
+                  O arquivo é guardado junto do candidato, então não depende de link.
                 </p>
               </>
             )}
 
             {vagas.length > 0 && (
               <label className="rotulo">
-                Job
+                Vaga
                 <select
                   className="campo"
                   value={vagaId}
                   onChange={(e) => setVagaId(e.target.value)}
                 >
-                  <option value="">No job selected</option>
+                  <option value="">Sem vaga</option>
                   {vagas.map((v) => (
                     <option key={v.id} value={v.id}>
                       {v.titulo}
@@ -510,14 +511,14 @@ export default function PaginaAgenda() {
 
             <div className="acoes">
               <button className="botao" onClick={adicionar} disabled={salvando}>
-                {salvando ? "Saving…" : "Add"}
+                {salvando ? 'Salvando…' : 'Adicionar'}
               </button>
               <button
                 className="botao botao-secundario"
                 onClick={() => setFormAberto(false)}
                 disabled={salvando}
               >
-                Cancel
+                Cancelar
               </button>
             </div>
           </div>
@@ -527,11 +528,11 @@ export default function PaginaAgenda() {
       {confirmarEncerramento && (
         <div className="fundo-dialogo">
           <div className="dialogo">
-            <strong>Close reviewed candidates?</strong>
+            <strong>Encerrar avaliados?</strong>
             <p className="dica">
               {encerraveis === 1
-                ? "The candidate leaves the daily list. Their record, answers, and résumé are kept."
-                : `The ${encerraveis} reviewed candidates leave the daily list. Their records, answers, and résumés are kept.`}
+                ? 'O candidato sai da lista do dia, mas o registro, as respostas e o currículo continuam guardados.'
+                : `Os ${encerraveis} candidatos avaliados saem da lista do dia, mas os registros, respostas e currículos continuam guardados.`}
             </p>
             <div className="acoes">
               <button
@@ -541,13 +542,13 @@ export default function PaginaAgenda() {
                   void encerrarAvaliados(uid, data);
                 }}
               >
-                Close
+                Encerrar
               </button>
               <button
                 className="botao botao-secundario"
                 onClick={() => setConfirmarEncerramento(false)}
               >
-                Cancel
+                Cancelar
               </button>
             </div>
           </div>
@@ -557,9 +558,9 @@ export default function PaginaAgenda() {
       {confirmarRemocao && (
         <div className="fundo-dialogo">
           <div className="dialogo">
-            <strong>Remove candidate?</strong>
+            <strong>Remover candidato?</strong>
             <p className="dica">
-              {confirmarRemocao.nome} will be removed from the schedule, and the remaining slots will adjust.
+              {confirmarRemocao.nome} sai da agenda e os horários são reajustados.
             </p>
             <div className="acoes">
               <button
@@ -569,13 +570,13 @@ export default function PaginaAgenda() {
                   setConfirmarRemocao(null);
                 }}
               >
-                Remove
+                Remover
               </button>
               <button
                 className="botao botao-secundario"
                 onClick={() => setConfirmarRemocao(null)}
               >
-                Cancel
+                Cancelar
               </button>
             </div>
           </div>
@@ -584,23 +585,23 @@ export default function PaginaAgenda() {
 
       <div className="documento-print">
         <div className="doc-cabecalho">
-          <h1>Interview schedule</h1>
+          <h1>Agenda de entrevistas</h1>
           <p className="doc-linha-info">{paraTituloAgenda(data)}</p>
           <p className="doc-linha-info">
-            {entrevistas.length} of {vagas.length} slots used
+            {entrevistas.length} de {vagas.length} vagas usadas
           </p>
         </div>
 
         {visiveis.length === 0 ? (
-          <p className="doc-par">No interviews on this day.</p>
+          <p className="doc-par">Nenhuma entrevista neste dia.</p>
         ) : (
           <table className="doc-tabela">
             <thead>
               <tr>
-                <th>Time</th>
-                <th>Candidate</th>
-                <th>Category</th>
-                <th>Job</th>
+                <th>Hora</th>
+                <th>Candidato</th>
+                <th>Categoria</th>
+                <th>Vaga</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -621,7 +622,7 @@ export default function PaginaAgenda() {
           </table>
         )}
 
-        <p className="doc-rodape">EntrevistaMais — generated on {geradoEm}</p>
+        <p className="doc-rodape">EntrevistaMais — gerado em {geradoEm}</p>
       </div>
     </div>
   );
@@ -664,14 +665,14 @@ function CartaoCandidato({
 
   const acaoPrincipal = emAndamento ? (
     <button className="botao" onClick={(ev) => { ev.stopPropagation(); aoAbrir(); }}>
-      Open
+      Abrir
     </button>
   ) : concluida ? (
     <span className="acoes" style={{ borderTop: 'none', paddingTop: 0 }}>
       <button
         className="icone-botao"
         onClick={(ev) => { ev.stopPropagation(); aoReprovar(); }}
-        title="Reject for the next stage"
+        title="Reprovar para a próxima fase"
       >
         ✕
       </button>
@@ -679,7 +680,7 @@ function CartaoCandidato({
         className="botao"
         onClick={(ev) => { ev.stopPropagation(); aoAprovar(); }}
       >
-        Approve
+        Aprovar
       </button>
     </span>
   ) : decidida ? (
@@ -687,7 +688,7 @@ function CartaoCandidato({
       <button
         className="icone-botao"
         onClick={(ev) => { ev.stopPropagation(); aoReabrir(); }}
-        title="Return to completed"
+        title="Voltar para concluída"
       >
         ↺
       </button>
@@ -697,7 +698,7 @@ function CartaoCandidato({
           style={{ padding: '6px 14px', fontSize: 13 }}
           onClick={(ev) => { ev.stopPropagation(); aoReprovar(); }}
         >
-          Reject
+          Reprovar
         </button>
       ) : (
         <button
@@ -705,7 +706,7 @@ function CartaoCandidato({
           style={{ padding: '6px 14px', fontSize: 13 }}
           onClick={(ev) => { ev.stopPropagation(); aoAprovar(); }}
         >
-          Approve
+          Aprovar
         </button>
       )}
     </span>
@@ -713,7 +714,7 @@ function CartaoCandidato({
     <button
       className="icone-botao"
       onClick={(ev) => { ev.stopPropagation(); aoAbrir(); }}
-      title="Reopen closed candidate"
+      title="Reabrir candidato encerrado"
     >
       ↺
     </button>
@@ -723,61 +724,61 @@ function CartaoCandidato({
       style={{ padding: '6px 14px', fontSize: 13 }}
       onClick={(ev) => { ev.stopPropagation(); aoReabrir(); }}
     >
-      Reopen
+      Reabrir
     </button>
   ) : (
     <button
       className="botao"
       onClick={(ev) => { ev.stopPropagation(); aoAbrir(); }}
     >
-      Start
+      Iniciar
     </button>
   );
 
   const itens: { texto: string; ativo: boolean; acao: () => void }[] = [
-    { texto: "Move up", ativo: !emAndamento, acao: aoSubir },
-    { texto: "Move down", ativo: !emAndamento, acao: aoDescer },
+    { texto: 'Subir na lista', ativo: !emAndamento, acao: aoSubir },
+    { texto: 'Descer na lista', ativo: !emAndamento, acao: aoDescer },
     {
-      texto: "Approve for the next stage",
+      texto: 'Aprovar para a próxima fase',
       ativo: (concluida || decidida) && e.status !== 'APROVADO',
       acao: aoAprovar,
     },
     {
-      texto: "Reject",
+      texto: 'Reprovar',
       ativo: (concluida || decidida) && e.status !== 'REPROVADO',
       acao: aoReprovar,
     },
     {
-      texto: e.inicioManual ? "Edit adjusted time" : "Change time",
+      texto: e.inicioManual ? 'Editar horário alterado' : 'Alterar horário',
       ativo: !emAndamento,
       acao: aoAlterarHorario,
     },
     {
-      texto: "Restore the suggested time",
+      texto: 'Voltar ao horário das Definições',
       ativo: !emAndamento && e.inicioManual,
       acao: aoVoltarHorarioPadrao,
     },
     {
-      texto: "Close candidate",
+      texto: 'Encerrar candidato',
       ativo: !emAndamento && ehEncerravel(e.status),
       acao: aoEncerrar,
     },
     {
-      texto: "No-show",
+      texto: 'Não compareceu',
       ativo: !emAndamento && !ehEncerravel(e.status),
       acao: aoNaoCompareceu,
     },
     {
-      texto: "Cancel interview",
+      texto: 'Cancelar entrevista',
       ativo: !emAndamento && !ehEncerravel(e.status),
       acao: aoCancelar,
     },
     {
-      texto: "Reopen",
+      texto: 'Reabrir',
       ativo: !emAndamento && (concluida || decidida || encerrada || e.status !== 'AGENDADA'),
       acao: aoReabrir,
     },
-    { texto: "Remove candidate", ativo: !emAndamento, acao: aoRemover },
+    { texto: 'Remover candidato', ativo: !emAndamento, acao: aoRemover },
   ];
 
   return (
@@ -785,7 +786,7 @@ function CartaoCandidato({
       <div className="hora">{minutosParaHora(e.inicioMinutos)}</div>
       <div className="candidato-nome" onClick={aoAbrir} style={{ cursor: 'pointer' }}>
         {e.nome}
-        {e.inicioManual && <div className="dica hora-alterada">Adjusted time</div>}
+        {e.inicioManual && <div className="dica hora-alterada">Horário alterado</div>}
         {e.categoria && <span className="tag-categoria">{e.categoria}</span>}
         <span className={`status ${e.status.toLowerCase()}`}>
           {ROTULO_STATUS[e.status]}
@@ -796,7 +797,7 @@ function CartaoCandidato({
         <button
           className="icone-botao"
           onClick={() => setMenuAberto((v) => !v)}
-          title="More actions"
+          title="Mais ações"
         >
           ⋮
         </button>

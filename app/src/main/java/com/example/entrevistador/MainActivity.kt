@@ -243,7 +243,7 @@ private fun FluxoLogado(container: AppContainer, usuario: Usuario) {
 
                 LaunchedEffect(caminho, nome) {
                     if (caminho.isNotBlank()) {
-                        viewModel.carregar(caminho, nome.ifBlank { "Résumé" })
+                        viewModel.carregar(caminho, nome.ifBlank { "Currículo" })
                     }
                 }
 

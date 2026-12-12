@@ -21,7 +21,7 @@ data class EstadoAuth(
     val erroConfirmarSenha: String? = null,
     val erroGeral: String? = null,
     val carregando: Boolean = false,
-    val dicaSenha: String = "At least 6 characters",
+    val dicaSenha: String = "Mínimo de 6 caracteres",
 ) {
     val podeEnviar: Boolean
         get() = email.isNotBlank() && senha.isNotBlank() && !carregando
@@ -52,8 +52,8 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
         val atual = _estado.value
         if (!atual.podeEnviar) return
 
-        val erroEmail = if (atual.email.matches(REGEX_EMAIL)) null else "Invalid email address."
-        val erroSenha = if (atual.senha.length >= MINIMO_SENHA) null else "Password is too short."
+        val erroEmail = if (atual.email.matches(REGEX_EMAIL)) null else "E-mail inválido."
+        val erroSenha = if (atual.senha.length >= MINIMO_SENHA) null else "Senha muito curta."
         if (erroEmail != null || erroSenha != null) {
             _estado.update { it.copy(erroEmail = erroEmail, erroSenha = erroSenha) }
             return
@@ -76,10 +76,10 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
         val atual = _estado.value
         if (atual.carregando) return
 
-        val erroNome = if (atual.nome.isNotBlank()) null else "Enter your name."
-        val erroEmail = if (atual.email.matches(REGEX_EMAIL)) null else "Invalid email address."
-        val erroSenha = if (atual.senha.length >= MINIMO_SENHA) null else "Use at least $MINIMO_SENHA characters."
-        val erroConfirmar = if (atual.senha == atual.confirmarSenha) null else "The passwords do not match."
+        val erroNome = if (atual.nome.isNotBlank()) null else "Informe o seu nome."
+        val erroEmail = if (atual.email.matches(REGEX_EMAIL)) null else "E-mail inválido."
+        val erroSenha = if (atual.senha.length >= MINIMO_SENHA) null else "Mínimo de $MINIMO_SENHA caracteres."
+        val erroConfirmar = if (atual.senha == atual.confirmarSenha) null else "As senhas não conferem."
 
         if (erroNome != null || erroEmail != null || erroSenha != null || erroConfirmar != null) {
             _estado.update {
@@ -124,7 +124,7 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
     fun esquecerSenha() {
         val email = _estado.value.email
         if (!email.matches(REGEX_EMAIL)) {
-            _estado.update { it.copy(erroEmail = "Enter your email address to reset the password.") }
+            _estado.update { it.copy(erroEmail = "Digite seu e-mail para redefinir a senha.") }
             return
         }
         _estado.update { it.copy(carregando = true) }
@@ -135,7 +135,7 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
                     carregando = false,
                     erroGeral = when (resultado) {
                         is ResultadoAuth.Erro -> resultado.mensagem
-                        ResultadoAuth.Sucesso -> "If the account exists, you will receive a password reset email."
+                        ResultadoAuth.Sucesso -> "Se a conta existir, você receberá o e-mail de redefinição."
                     },
                 )
             }

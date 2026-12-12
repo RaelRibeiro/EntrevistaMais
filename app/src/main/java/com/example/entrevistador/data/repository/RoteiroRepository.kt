@@ -102,7 +102,7 @@ class RoteiroRepository(
             .orEmpty()
         val id = dao.inserir(
             RoteiroEntity(
-                titulo = titulo ?: padrao?.titulo ?: "Job interview guide",
+                titulo = titulo ?: padrao?.titulo ?: "Roteiro da vaga",
                 conteudo = CONTEUDO_PADRAO,
                 ordem = 0,
                 padrao = false,
@@ -139,7 +139,7 @@ class RoteiroRepository(
         if (dao.contar() == 0) {
             val id = dao.inserir(
                 RoteiroEntity(
-                    titulo = "Interview guide",
+                    titulo = "Roteiro de Entrevista",
                     conteudo = CONTEUDO_PADRAO,
                     ordem = 0,
                     padrao = true,
@@ -155,93 +155,93 @@ class RoteiroRepository(
     }
 
     companion object {
-        val CONTEUDO_PADRAO = "Default interview guide"
+        val CONTEUDO_PADRAO = "Roteiro de entrevista padrão"
 
         fun perguntasPadrao(roteiroId: Long): List<Pergunta> = listOf(
-            secao("Identification", roteiroId, 0),
+            secao("Identificação", roteiroId, 0),
             pergunta(
-                titulo = "Date and time",
+                titulo = "Dia e Horário",
                 roteiroId = roteiroId,
                 ordem = 1,
                 automatica = RespostaAutomatica.DIA_E_HORA,
             ),
             pergunta(
-                titulo = "Name",
+                titulo = "Nome",
                 roteiroId = roteiroId,
                 ordem = 2,
                 automatica = RespostaAutomatica.NOME_CANDIDATO,
             ),
             pergunta(
-                titulo = "How did you find this job?",
+                titulo = "Onde viu a vaga",
                 roteiroId = roteiroId,
                 ordem = 3,
-                dica = "Referral, job board, or other source",
+                dica = "Indicação, site de vagas, indicação de amigo...",
             ),
 
-            secao("Personal information", roteiroId, 4),
-            pergunta("Age", roteiroId, 5, TipoResposta.NUMERO),
-            pergunta("Education", roteiroId, 6),
-            pergunta("Do you have a driver’s license?", roteiroId, 7, TipoResposta.SIM_NAO),
-            pergunta("Are you married?", roteiroId, 8, TipoResposta.SIM_NAO),
-            pergunta("What does your spouse do for work?", roteiroId, 9),
-            pergunta("Do you have children?", roteiroId, 10, TipoResposta.SIM_NAO),
-            pergunta("How many children do you have?", roteiroId, 11, TipoResposta.NUMERO),
+            secao("Dados pessoais", roteiroId, 4),
+            pergunta("Idade", roteiroId, 5, TipoResposta.NUMERO),
+            pergunta("Escolaridade", roteiroId, 6),
+            pergunta("Tem habilitação?", roteiroId, 7, TipoResposta.SIM_NAO),
+            pergunta("É casado?", roteiroId, 8, TipoResposta.SIM_NAO),
+            pergunta("Qual a profissão do marido/esposa?", roteiroId, 9),
+            pergunta("Tem filhos?", roteiroId, 10, TipoResposta.SIM_NAO),
+            pergunta("Quantos filhos?", roteiroId, 11, TipoResposta.NUMERO),
 
-            secao("Housing and family", roteiroId, 12),
-            pergunta("Are you from Barbacena?", roteiroId, 13, TipoResposta.SIM_NAO),
-            pergunta("Which neighborhood do you live in?", roteiroId, 14),
-            pergunta("Who do you currently live with?", roteiroId, 15, TipoResposta.TEXTO_LONGO),
-            pergunta("How would you describe your relationship with your family?", roteiroId, 16, TipoResposta.SIM_NAO),
+            secao("Moradia e família", roteiroId, 12),
+            pergunta("É daqui de Barbacena mesmo?", roteiroId, 13, TipoResposta.SIM_NAO),
+            pergunta("Mora em qual bairro?", roteiroId, 14),
+            pergunta("Com quem mora atualmente?", roteiroId, 15, TipoResposta.TEXTO_LONGO),
+            pergunta("E a relação familiar é boa?", roteiroId, 16, TipoResposta.SIM_NAO),
 
-            secao("Health", roteiroId, 17),
+            secao("Saúde", roteiroId, 17),
             pergunta(
-                titulo = "Do you take any medication, drink alcohol, or smoke?",
+                titulo = "Faz o uso de alguma medicação, bebida ou cigarro?",
                 roteiroId = roteiroId,
                 ordem = 18,
                 tipo = TipoResposta.TEXTO_LONGO,
             ),
             pergunta(
-                titulo = "Have you been hospitalized in the past few years?",
+                titulo = "Já esteve internado(a) nos últimos anos?",
                 roteiroId = roteiroId,
                 ordem = 19,
                 tipo = TipoResposta.SIM_NAO,
             ),
             pergunta(
-                titulo = "Are you currently working?",
+                titulo = "Está trabalhando em algo atualmente?",
                 roteiroId = roteiroId,
                 ordem = 20,
                 tipo = TipoResposta.SIM_NAO,
             ),
 
-            secao("Interpersonal skills", roteiroId, 21),
+            secao("Relacionamento interpessoal", roteiroId, 21),
             pergunta(
-                titulo = "How do you work with a team?",
+                titulo = "Relacionamento com a equipe (interpessoal)",
                 roteiroId = roteiroId,
                 ordem = 22,
                 tipo = TipoResposta.TEXTO_LONGO,
             ),
 
-            secao("Compensation", roteiroId, 23),
+            secao("Remuneração", roteiroId, 23),
             pergunta(
-                titulo = "What was your last salary and what compensation are you looking for?",
+                titulo = "Qual seu último salário? Qual sua pretensão salarial?",
                 roteiroId = roteiroId,
                 ordem = 24,
                 tipo = TipoResposta.TEXTO_LONGO,
             ),
 
-            secao("Work experience", roteiroId, 25),
+            secao("Experiência profissional", roteiroId, 25),
             pergunta(
-                titulo = "Describe where you worked, " +
-                    "how long you stayed, and why you left.",
+                titulo = "Gostaria que você falasse agora dos locais onde trabalhou, " +
+                    "por quanto tempo e o porquê de ter saído",
                 roteiroId = roteiroId,
                 ordem = 26,
                 tipo = TipoResposta.TABELA_EXPERIENCIAS,
             ),
 
-            secao("Job details", roteiroId, 27),
+            secao("Informações da vaga", roteiroId, 27),
             pergunta(
-                titulo = "Work hours, pay and benefits, required experience, " +
-                    "education, driver’s license, and key responsibilities",
+                titulo = "Horário de trabalho, salário e benefícios, tempo de experiência, " +
+                    "escolaridade, habilitação e atividades principais",
                 roteiroId = roteiroId,
                 ordem = 28,
                 automatica = RespostaAutomatica.DADOS_DA_VAGA,

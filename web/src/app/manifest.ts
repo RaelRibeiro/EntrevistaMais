@@ -4,12 +4,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'EntrevistaMais',
     short_name: 'EntrevistaMais',
-    description: "Interview scheduling for recruiters.",
+    description: 'Agenda de entrevistas para recrutadores.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f6f7f9',
     theme_color: '#1f6feb',
-    lang: "en-US",
+    lang: 'pt-BR',
     icons: [
       {
         src: '/icone-192.png',

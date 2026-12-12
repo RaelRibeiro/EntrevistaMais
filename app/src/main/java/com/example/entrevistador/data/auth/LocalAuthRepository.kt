@@ -35,7 +35,7 @@ class LocalAuthRepository(
 
         val normalizado = normalizar(email)
         if (context.dataStoreContas.data.first()[Chaves.hashDe(normalizado)] != null) {
-            return ResultadoAuth.Erro("An account already exists for this email address.")
+            return ResultadoAuth.Erro("Já existe uma conta com este e-mail.")
         }
 
         val sal = gerarSal()
@@ -58,10 +58,10 @@ class LocalAuthRepository(
         val hashEsperado = prefs[Chaves.hashDe(normalizado)]
 
         if (sal == null || hashEsperado == null) {
-            return ResultadoAuth.Erro("Incorrect email address or password.")
+            return ResultadoAuth.Erro("E-mail ou senha incorretos.")
         }
         if (gerarHash(sal, senha) != hashEsperado) {
-            return ResultadoAuth.Erro("Incorrect email address or password.")
+            return ResultadoAuth.Erro("E-mail ou senha incorretos.")
         }
 
         sessionStore.salvar(
@@ -75,11 +75,11 @@ class LocalAuthRepository(
     }
 
     override suspend fun entrarComGoogle(idToken: String): ResultadoAuth =
-        ResultadoAuth.Erro("Google sign-in requires a Firebase configuration.")
+        ResultadoAuth.Erro("Login com Google disponível apenas na versão com Firebase.")
 
     override suspend fun atualizarNome(nome: String): ResultadoAuth {
-        if (nome.isBlank()) return ResultadoAuth.Erro("Enter a name.")
-        val usuario = sessionStore.usuarioAtual() ?: return ResultadoAuth.Erro("Session expired.")
+        if (nome.isBlank()) return ResultadoAuth.Erro("Informe um nome.")
+        val usuario = sessionStore.usuarioAtual() ?: return ResultadoAuth.Erro("Sessão expirada.")
 
         context.dataStoreContas.edit { it[Chaves.nomeDe(usuario.email)] = nome.trim() }
         sessionStore.atualizarNome(nome.trim())
@@ -92,18 +92,18 @@ class LocalAuthRepository(
         val normalizado = normalizar(email)
         val prefs = context.dataStoreContas.data.first()
         if (prefs[Chaves.hashDe(normalizado)] == null) {
-            return ResultadoAuth.Erro("We could not find an account for this email address.")
+            return ResultadoAuth.Erro("Não encontramos uma conta com este e-mail.")
         }
         return ResultadoAuth.Erro(
-            "This password is stored on your device. An email reset is unavailable. " +
-                "Create a new account or ask to have this account removed."
+            "Como a senha é guardada apenas neste aparelho, não dá para redefini-la por e-mail. " +
+                "Crie uma nova conta ou peça para a conta ser removida."
         )
     }
 
     private fun validar(nome: String, email: String, senha: String): ResultadoAuth.Erro? = when {
-        nome.isBlank() -> ResultadoAuth.Erro("Enter your name.")
-        !email.matches(REGEX_EMAIL) -> ResultadoAuth.Erro("Enter a valid email address.")
-        senha.length < MINIMO_SENHA -> ResultadoAuth.Erro("Use at least $MINIMO_SENHA characters.")
+        nome.isBlank() -> ResultadoAuth.Erro("Informe o seu nome.")
+        !email.matches(REGEX_EMAIL) -> ResultadoAuth.Erro("Informe um e-mail válido.")
+        senha.length < MINIMO_SENHA -> ResultadoAuth.Erro("A senha precisa ter ao menos $MINIMO_SENHA caracteres.")
         else -> null
     }
 

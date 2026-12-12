@@ -28,8 +28,8 @@ export default function PaginaLogin() {
 
   return (
     <main className="login-caixa">
-      <h1>Sign in</h1>
-      <p className="subtitulo">Use the same account as the Android app.</p>
+      <h1>Entrar</h1>
+      <p className="subtitulo">Use a mesma conta do aplicativo.</p>
 
       <button
         className="botao"
@@ -47,16 +47,16 @@ export default function PaginaLogin() {
           }
         }}
       >
-        Sign in with Google
+        Entrar com Google
       </button>
 
-      <div style={{ textAlign: 'center', color: 'var(--texto-suave)', margin: '6px 0' }}>or</div>
+      <div style={{ textAlign: 'center', color: 'var(--texto-suave)', margin: '6px 0' }}>ou</div>
 
       <form onSubmit={aoEntrar}>
         <input
           className="campo"
           type="email"
-          placeholder="Email"
+          placeholder="E-mail"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -64,20 +64,20 @@ export default function PaginaLogin() {
         <input
           className="campo"
           type="password"
-          placeholder="Password"
+          placeholder="Senha"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
           required
         />
         {erro && <p className="erro">{erro}</p>}
         <button className="botao" type="submit" style={{ width: '100%' }}>
-          Sign in
+          Entrar
         </button>
       </form>
 
       <p className="dica" style={{ textAlign: 'center', marginTop: 14 }}>
-        New to EntrevistaMais? <Link href="/cadastro">Create an account</Link> ·{' '}
-        <Link href="/">Back</Link>
+        Ainda não tem conta? <Link href="/cadastro">Crie aqui</Link> ·{' '}
+        <Link href="/">Voltar</Link>
       </p>
     </main>
   );
@@ -86,11 +86,11 @@ export default function PaginaLogin() {
 function erroDe(e: unknown): string {
   const codigo = (e as { code?: string })?.code ?? '';
   const mensagens: Record<string, string> = {
-    'auth/invalid-credential': "Incorrect email or password.",
-    'auth/user-not-found': "No account uses this email address.",
-    'auth/wrong-password': "Incorrect password.",
-    'auth/popup-closed-by-user': "Google sign-in was canceled.",
-    'auth/popup-blocked': "Your browser blocked the Google sign-in window. Allow pop-ups and try again.",
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/user-not-found': 'Nenhuma conta com este e-mail.',
+    'auth/wrong-password': 'Senha incorreta.',
+    'auth/popup-closed-by-user': 'Login com Google cancelado.',
+    'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Libere pop-ups.',
   };
-  return mensagens[codigo] ?? "Could not sign in. Try again.";
+  return mensagens[codigo] ?? 'Não foi possível entrar. Tente novamente.';
 }

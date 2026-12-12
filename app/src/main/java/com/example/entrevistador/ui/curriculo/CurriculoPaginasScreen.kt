@@ -70,7 +70,7 @@ fun CurriculoPaginasScreen(
                     IconButton(onClick = aoVoltar) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = "Voltar",
                             tint = Color.White,
                         )
                     }
@@ -120,7 +120,7 @@ private fun PaginasZoom(caminhos: List<String>) {
 
         if (caminhos.size > 1) {
             Text(
-                text = "Page ${pager.currentPage + 1} of ${caminhos.size}",
+                text = "Página ${pager.currentPage + 1} de ${caminhos.size}",
                 color = Color.White,
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier
@@ -138,7 +138,7 @@ private fun PaginaComZoom(caminho: String, aoAmpliar: (Boolean) -> Unit) {
     val bitmap = remember(caminho) { BitmapFactory.decodeFile(caminho) }
 
     if (bitmap == null) {
-        Text("Page unavailable.", color = Color.White)
+        Text("Página indisponível.", color = Color.White)
         return
     }
 
@@ -223,7 +223,7 @@ class CurriculoPaginasViewModel(
 
     data class Estado(
         val carregando: Boolean = true,
-        val titulo: String = "Résumé",
+        val titulo: String = "Currículo",
         val paginas: List<String> = emptyList(),
         val erro: String? = null,
     )

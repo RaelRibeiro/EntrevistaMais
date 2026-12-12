@@ -45,10 +45,10 @@ object Lembretes {
         if (gerente.getNotificationChannel(CANAL) != null) return
         val canal = NotificationChannel(
             CANAL,
-            "Interview reminders",
+            "Lembretes de entrevista",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Notifications shortly before each interview."
+            description = "Avisos pouco antes do horário de cada entrevista."
         }
         gerente.createNotificationChannel(canal)
     }
@@ -63,7 +63,7 @@ object Lembretes {
         )
         val notificacao = NotificationCompat.Builder(context, CANAL)
             .setSmallIcon(R.drawable.image_app)
-            .setContentTitle("Interview starting soon")
+            .setContentTitle("Entrevista em instantes")
             .setContentText("$nome às $horario")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

@@ -1,6 +1,5 @@
 package com.example.entrevistador.ui.vagas
 
-import com.example.entrevistador.core.englishRecruitingLabel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,20 +99,20 @@ class VagaViewModel(private val repository: VagaRepository) : ViewModel() {
     fun salvar() {
         val vaga = _formulario.value ?: return
         if (vaga.titulo.isBlank()) {
-            _mensagem.value = "Enter the job title."
+            _mensagem.value = "Informe o título da vaga."
             return
         }
         viewModelScope.launch {
             repository.salvar(vaga)
             _formulario.value = null
-            _mensagem.value = "Job saved."
+            _mensagem.value = "Vaga salva."
         }
     }
 
     fun excluir(vaga: Vaga) {
         viewModelScope.launch {
             repository.excluir(vaga.id)
-            _mensagem.value = "Job deleted."
+            _mensagem.value = "Vaga excluída."
         }
     }
 
@@ -146,7 +145,7 @@ fun VagaScreen(
             ExtendedFloatingActionButton(
                 onClick = viewModel::abrirNova,
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("New job") },
+                text = { Text("Nova vaga") },
             )
         },
     ) { padding ->
@@ -166,13 +165,13 @@ fun VagaScreen(
                         modifier = Modifier.size(64.dp),
                     )
                     Text(
-                        text = "No jobs yet",
+                        text = "Nenhuma vaga cadastrada",
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.padding(top = 16.dp),
                     )
                     Text(
-                        text = "Create the job once and its details appear " +
-                            "at the start of each linked interview.",
+                        text = "Cadastre a vaga uma vez e o roteiro mostra as informações " +
+                            "automaticamente no início de cada entrevista.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp),
@@ -266,7 +265,7 @@ private fun CartaoVaga(
                 }
                 if (estourou) {
                     Text(
-                        text = "This job has exceeded its candidate limit.",
+                        text = "Acima do limite de candidatos desta vaga.",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.error,
                     )
@@ -278,14 +277,14 @@ private fun CartaoVaga(
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
-                        text = "Interview guide for this job",
+                        text = "Roteiro desta vaga",
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(start = 6.dp),
                     )
                 }
             }
             IconButton(onClick = { confirmar = true }) {
-                Icon(Icons.Filled.Delete, contentDescription = "Delete job")
+                Icon(Icons.Filled.Delete, contentDescription = "Excluir vaga")
             }
         }
     }
@@ -293,13 +292,13 @@ private fun CartaoVaga(
     if (confirmar) {
         AlertDialog(
             onDismissRequest = { confirmar = false },
-            title = { Text("Delete job?") },
+            title = { Text("Excluir vaga?") },
             text = { Text("${vaga.titulo} sai do cadastro.") },
             confirmButton = {
-                TextButton(onClick = { confirmar = false; aoExcluir() }) { Text("Delete") }
+                TextButton(onClick = { confirmar = false; aoExcluir() }) { Text("Excluir") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmar = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmar = false }) { Text("Cancelar") }
             },
         )
     }
@@ -314,7 +313,7 @@ private fun DialogoVaga(
 ) {
     AlertDialog(
         onDismissRequest = aoFechar,
-        title = { Text(if (vaga.id == 0L) "New job" else "Edit job") },
+        title = { Text(if (vaga.id == 0L) "Nova vaga" else "Editar vaga") },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -323,33 +322,33 @@ private fun DialogoVaga(
                 CampoTexto(
                     valor = vaga.titulo,
                     aoAlterar = { aoAlterar(vaga.copy(titulo = it)) },
-                    rotulo = "Job title",
-                    placeholder = "Administrative assistant",
+                    rotulo = "Título da vaga",
+                    placeholder = "Auxiliar administrativo",
                 )
                 CampoTexto(
                     valor = vaga.empresa,
                     aoAlterar = { aoAlterar(vaga.copy(empresa = it)) },
-                    rotulo = "Company name",
-                    placeholder = "Hiring company",
+                    rotulo = "Nome da empresa",
+                    placeholder = "Empresa que está contratando",
                 )
 
                 SeletorOpcao(
-                    rotulo = "Contract type",
+                    rotulo = "Tipo de contrato",
                     valor = vaga.tipoContrato,
                     opcoes = OPCOES_CONTRATO,
                     aoSelecionar = { aoAlterar(vaga.copy(tipoContrato = it)) },
                 )
 
-                CartaoSecao(titulo = "Work hours") {
+                CartaoSecao(titulo = "Horário de trabalho") {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         SeletorHora(
-                            rotulo = "Start",
+                            rotulo = "Entrada",
                             minutos = vaga.entradaMinutos,
                             aoEscolher = { aoAlterar(vaga.copy(entradaMinutos = it)) },
                             modifier = Modifier.weight(1f),
                         )
                         SeletorHora(
-                            rotulo = "End",
+                            rotulo = "Saída",
                             minutos = vaga.saidaMinutos,
                             aoEscolher = { aoAlterar(vaga.copy(saidaMinutos = it)) },
                             modifier = Modifier.weight(1f),
@@ -360,26 +359,26 @@ private fun DialogoVaga(
                 CampoTexto(
                     valor = vaga.salarioBeneficios,
                     aoAlterar = { aoAlterar(vaga.copy(salarioBeneficios = it)) },
-                    rotulo = "Pay and benefits",
-                    dica = "Press Enter to start a new line.",
+                    rotulo = "Salário e benefícios",
+                    dica = "Use Enter para pular de linha.",
                     umaLinha = false,
                     minimoLinhas = 3,
                 )
                 CampoTexto(
                     valor = vaga.tempoExperiencia,
                     aoAlterar = { aoAlterar(vaga.copy(tempoExperiencia = it)) },
-                    rotulo = "Experience required",
-                    placeholder = "At least one year",
+                    rotulo = "Tempo de experiência",
+                    placeholder = "Mínimo de 1 ano",
                 )
 
                 SeletorOpcao(
-                    rotulo = "Education",
+                    rotulo = "Escolaridade",
                     valor = vaga.escolaridade,
                     opcoes = OPCOESCOLARIDADE,
                     aoSelecionar = { aoAlterar(vaga.copy(escolaridade = it)) },
                 )
                 SeletorOpcao(
-                    rotulo = "Is a driver’s license required?",
+                    rotulo = "Precisa de habilitação?",
                     valor = vaga.exigeHabilitacao,
                     opcoes = OPCOES_SIM_NAO,
                     aoSelecionar = { aoAlterar(vaga.copy(exigeHabilitacao = it)) },
@@ -390,22 +389,22 @@ private fun DialogoVaga(
                         aoAlterar(vaga.copy(limiteCandidatos = texto.filter(Char::isDigit).toIntOrNull() ?: 0))
                     },
                     rotulo = "Limite de candidatos",
-                    dica = "Leave blank for no limit. The app alerts you when the limit is exceeded.",
+                    dica = "Deixe vazio para não ter limite. Ao passar do limite, o app avisa.",
                     numerico = true,
-                    placeholder = "No limit",
+                    placeholder = "Sem limite",
                 )
                 CampoTexto(
                     valor = vaga.resumoAtividades,
                     aoAlterar = { aoAlterar(vaga.copy(resumoAtividades = it)) },
-                    rotulo = "Key responsibilities",
-                    dica = "Press Enter to start a new line.",
+                    rotulo = "Resumo das atividades principais",
+                    dica = "Use Enter para pular de linha.",
                     umaLinha = false,
                     minimoLinhas = 4,
                 )
             }
         },
-        confirmButton = { Button(onClick = aoSalvar) { Text("Save") } },
-        dismissButton = { TextButton(onClick = aoFechar) { Text("Cancel") } },
+        confirmButton = { Button(onClick = aoSalvar) { Text("Salvar") } },
+        dismissButton = { TextButton(onClick = aoFechar) { Text("Cancelar") } },
     )
 }
 
@@ -421,7 +420,7 @@ private fun SeletorOpcao(
 
     ExposedDropdownMenuBox(expanded = aberto, onExpandedChange = { aberto = it }) {
         OutlinedTextField(
-            value = valor.englishRecruitingLabel().ifBlank { "Select an option" },
+            value = valor.ifBlank { "Selecione" },
             onValueChange = {},
             readOnly = true,
             label = { Text(rotulo) },
@@ -434,7 +433,7 @@ private fun SeletorOpcao(
         ExposedDropdownMenu(expanded = aberto, onDismissRequest = { aberto = false }) {
             opcoes.forEach { opcao ->
                 DropdownMenuItem(
-                    text = { Text(opcao.englishRecruitingLabel()) },
+                    text = { Text(opcao) },
                     onClick = { aberto = false; aoSelecionar(opcao) },
                 )
             }
@@ -467,7 +466,7 @@ private fun SeletorHora(
             )
             Text(
                 text = if (minutos == Vaga.SEM_HORARIO) {
-                    "Select an option"
+                    "Selecione"
                 } else {
                     "%02d:%02d".format(minutos / 60, minutos % 60)
                 },
@@ -484,7 +483,7 @@ private fun SeletorHora(
         )
         AlertDialog(
             onDismissRequest = { aberto = false },
-            title = { Text("Choose $rotulo") },
+            title = { Text("Escolher $rotulo") },
             text = {
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     TimePicker(state = estado)
@@ -494,10 +493,10 @@ private fun SeletorHora(
                 Button(onClick = {
                     aberto = false
                     aoEscolher(estado.hour * 60 + estado.minute)
-                }) { Text("Confirm") }
+                }) { Text("Confirmar") }
             },
             dismissButton = {
-                TextButton(onClick = { aberto = false }) { Text("Cancel") }
+                TextButton(onClick = { aberto = false }) { Text("Cancelar") }
             },
         )
     }

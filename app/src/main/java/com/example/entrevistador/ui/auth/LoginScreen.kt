@@ -86,7 +86,7 @@ fun LoginScreen(
                 CampoTexto(
                     valor = estado.email,
                     aoAlterar = viewModel::aoAlterarEmail,
-                    rotulo = "Email",
+                    rotulo = "E-mail",
                     erro = estado.erroEmail,
                     modifier = Modifier.padding(top = 28.dp),
                 )
@@ -94,7 +94,7 @@ fun LoginScreen(
                 CampoTexto(
                     valor = estado.senha,
                     aoAlterar = viewModel::aoAlterarSenha,
-                    rotulo = "Password",
+                    rotulo = "Senha",
                     erro = estado.erroSenha,
                     dica = estado.dicaSenha,
                     senha = true,
@@ -127,7 +127,7 @@ fun LoginScreen(
                     modifier = Modifier.padding(top = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("New to EntrevistaMais?", style = MaterialTheme.typography.bodyMedium)
+                    Text("Ainda não tem conta?", style = MaterialTheme.typography.bodyMedium)
                     TextButton(onClick = aoIrParaCriarConta, enabled = !estado.carregando) {
                         Text("Criar agora")
                     }
@@ -169,16 +169,16 @@ fun CriarContaScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             TextButton(onClick = aoVoltar, enabled = !estado.carregando) {
-                Text("Back")
+                Text("Voltar")
             }
 
             Text(
-                text = "Create account",
+                text = "Criar conta",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 8.dp),
             )
             Text(
-                text = "Your data is stored on this device. You can sign in or out at any time.",
+                text = "Seus dados ficam guardados neste aparelho. Você entra e sai quantas vezes quiser.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -186,23 +186,23 @@ fun CriarContaScreen(
             CampoTexto(
                 valor = estado.nome,
                 aoAlterar = viewModel::aoAlterarNome,
-                rotulo = "Recruiter name",
+                rotulo = "Nome do recrutador",
                 erro = estado.erroNome,
-                placeholder = "Your preferred name",
+                placeholder = "Como quer ser chamado",
                 modifier = Modifier.padding(top = 12.dp),
             )
 
             CampoTexto(
                 valor = estado.email,
                 aoAlterar = viewModel::aoAlterarEmail,
-                rotulo = "Email",
+                rotulo = "E-mail",
                 erro = estado.erroEmail,
             )
 
             CampoTexto(
                 valor = estado.senha,
                 aoAlterar = viewModel::aoAlterarSenha,
-                rotulo = "Password",
+                rotulo = "Senha",
                 erro = estado.erroSenha,
                 dica = estado.dicaSenha,
                 senha = true,
@@ -231,7 +231,7 @@ fun CriarContaScreen(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                 } else {
-                    Text("Create account")
+                    Text("Criar conta")
                 }
             }
         }
@@ -254,7 +254,7 @@ private fun Cabecalho() {
             modifier = Modifier.padding(top = 12.dp),
         )
         Text(
-            text = "Organize your interviews and keep track of each candidate's time.",
+            text = "Organize suas entrevistas e nunca mais perca o horário de um candidato.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -282,7 +282,7 @@ private fun BotaoEntrar(
                 color = MaterialTheme.colorScheme.onPrimary,
             )
         } else {
-            Text("Sign in")
+            Text("Entrar")
         }
     }
 }
@@ -322,6 +322,6 @@ private fun BotaoGoogle(
         enabled = !carregando,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Text("Sign in with Google")
+        Text("Entrar com Google")
     }
 }

@@ -101,7 +101,7 @@ fun RoteiroScreen(
                     tint = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = if (estado.ehDaVaga) "Job interview guide" else "Roteiro de entrevista",
+                    text = if (estado.ehDaVaga) "Roteiro da vaga" else "Roteiro de entrevista",
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(start = 12.dp),
                 )
@@ -111,12 +111,12 @@ fun RoteiroScreen(
                 CartaoSecao(titulo = estado.tituloVaga) {
                     Text(
                         text = if (estado.usaRoteiroPadrao) {
-                            "This job uses the default interview guide. When you " +
-                                "edit it, this job receives a copy and other jobs " +
-                                "continue to use the default guide."
+                            "Esta vaga está usando o roteiro padrão do processo. Assim que você " +
+                                "editar, a cópia passa a ser só dela — as outras vagas seguem " +
+                                "acompanhando o roteiro padrão."
                         } else {
-                            "Interviews for this job use these custom " +
-                                "questions. The default guide remains available for other jobs."
+                            "Roteiro próprio desta vaga. As entrevistas dela usam estas " +
+                                "perguntas, e o roteiro padrão do processo não é alterado."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -125,7 +125,7 @@ fun RoteiroScreen(
             }
 
             Text(
-                text = "${estado.perguntas.size} questions in interview order.",
+                text = "${estado.perguntas.size} perguntas, na ordem em que serão feitas.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -135,7 +135,7 @@ fun RoteiroScreen(
                     CampoTexto(
                         valor = estado.rascunhoTitulo,
                         aoAlterar = viewModel::aoAlterarTitulo,
-                        rotulo = "Title",
+                        rotulo = "Título",
                     )
 
                     estado.perguntas.forEachIndexed { indice, pergunta ->
@@ -152,18 +152,18 @@ fun RoteiroScreen(
 
                     Button(onClick = viewModel::adicionarPergunta, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Filled.Add, contentDescription = null)
-                        Text("Add question", modifier = Modifier.padding(start = 8.dp))
+                        Text("Adicionar pergunta", modifier = Modifier.padding(start = 8.dp))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = viewModel::salvar) { Text("Save guide") }
-                        TextButton(onClick = viewModel::cancelarEdicao) { Text("Cancel") }
+                        Button(onClick = viewModel::salvar) { Text("Salvar roteiro") }
+                        TextButton(onClick = viewModel::cancelarEdicao) { Text("Cancelar") }
                     }
                 }
             } else {
-                CartaoSecao(titulo = estado.roteiro?.titulo ?: "Interview guide") {
+                CartaoSecao(titulo = estado.roteiro?.titulo ?: "Roteiro") {
                     if (estado.perguntas.isEmpty()) {
                         Text(
-                            text = "No questions yet.",
+                            text = "Nenhuma pergunta cadastrada.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
@@ -180,7 +180,7 @@ fun RoteiroScreen(
                                 Icon(Icons.Filled.RestartAlt, contentDescription = null)
                                 Text(
                                     text = if (estado.ehDaVaga) {
-                                        "Restore default guide"
+                                        "Voltar ao padrão"
                                     } else {
                                         "Restaurar"
                                     },
@@ -200,17 +200,17 @@ fun RoteiroScreen(
         AlertDialog(
             onDismissRequest = { confirmarRestaurar = false },
             title = {
-                Text(if (estado.ehDaVaga) "Restore the default guide?" else "Restore original questions?")
+                Text(if (estado.ehDaVaga) "Voltar ao roteiro padrão?" else "Restaurar perguntas?")
             },
             text = {
                 Text(
                     if (estado.ehDaVaga) {
-                        "The custom guide for this job will be deleted. The job will use " +
-                            "the default guide again. Answers from past interviews " +
-                            "will disappear when their custom questions " +
-                            "are removed."
+                        "O roteiro próprio desta vaga é apagado e ela volta a seguir o roteiro " +
+                            "padrão do processo. As perguntas respondidas nas entrevistas " +
+                            "anteriores deixam de aparecer, porque estavam ligadas às perguntas " +
+                            "que serão removidas."
                     } else {
-                        "This restores the original set of questions."
+                        "As perguntas voltam ao conteúdo original do processo seletivo."
                     }
                 )
             },
@@ -218,10 +218,10 @@ fun RoteiroScreen(
                 TextButton(onClick = {
                     confirmarRestaurar = false
                     viewModel.restaurarPadrao()
-                }) { Text(if (estado.ehDaVaga) "Restore default guide" else "Restaurar") }
+                }) { Text(if (estado.ehDaVaga) "Voltar ao padrão" else "Restaurar") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmarRestaurar = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmarRestaurar = false }) { Text("Cancelar") }
             },
         )
     }
@@ -300,7 +300,7 @@ private fun CartaoPergunta(
         CampoTexto(
             valor = pergunta.titulo,
             aoAlterar = { aoAlterar(pergunta.copy(titulo = it)) },
-            rotulo = "Question",
+            rotulo = "Pergunta",
         )
 
         Row(
@@ -325,7 +325,7 @@ private fun CartaoPergunta(
             }
             Box {
                 TextButton(onClick = { menuAutomatica = true }) {
-                    Text(pergunta.respostaAutomatica?.rotulo ?: "Automatic")
+                    Text(pergunta.respostaAutomatica?.rotulo ?: "Automático")
                 }
                 DropdownMenu(
                     expanded = menuAutomatica,
@@ -347,7 +347,7 @@ private fun CartaoPergunta(
 }
 
 private fun detalheDaPergunta(pergunta: Pergunta): String = listOfNotNull(
-    pergunta.tipo.rotulo.takeIf { it != "Text" },
+    pergunta.tipo.rotulo.takeIf { it != "Texto" },
     pergunta.respostaAutomatica?.rotulo,
 ).joinToString(" · ")
 

@@ -1,7 +1,5 @@
 'use client';
 
-import { displayRecruitingValue } from '@/lib/display-text';
-
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import {
@@ -79,7 +77,7 @@ export default function PaginaVagas() {
   const salvar = async () => {
     if (!formulario || !uid) return;
     if (!formulario.titulo.trim()) {
-      setAviso("Enter the job title.");
+      setAviso('Informe o título da vaga.');
       return;
     }
     const normalizaHora = (m: number) => (Number.isFinite(m) && m >= 0 ? m : -1);
@@ -110,16 +108,17 @@ export default function PaginaVagas() {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <h1 className="titulo" style={{ flex: 1, marginBottom: 0 }}>
-          Jobs
+          Vagas
         </h1>
         <button className="botao" onClick={() => setFormulario({ ...VAZIA, id: '' } as Vaga)}>
-          New job
+          Nova vaga
         </button>
       </div>
 
       {vagas.length === 0 && (
         <p className="dica" style={{ marginTop: 18 }}>
-          Save job details once to show them at the beginning of every linked interview.
+          Cadastre a vaga uma vez e o roteiro mostra as informações
+          automaticamente no início de cada entrevista.
         </p>
       )}
 
@@ -134,19 +133,19 @@ export default function PaginaVagas() {
             <div style={{ flex: 1 }}>
               <strong>{vaga.titulo}</strong>
               <div className="dica" style={{ margin: 0 }}>
-                {[vaga.empresa, horarioDaVaga(vaga), displayRecruitingValue(vaga.tipoContrato)]
+                {[vaga.empresa, horarioDaVaga(vaga), vaga.tipoContrato]
                   .filter(Boolean)
                   .join(' · ')}
                 {vaga.limiteCandidatos > 0 &&
-                  ` · ${contagem[vaga.id] ?? 0} of ${vaga.limiteCandidatos} candidates`}
+                  ` · ${contagem[vaga.id] ?? 0} de ${vaga.limiteCandidatos} candidatos`}
               </div>
             </div>
             <button
               className="icone-botao"
-              title="Delete job"
+              title="Excluir vaga"
               onClick={(ev) => {
                 ev.stopPropagation();
-                if (confirm(`Delete the job "${vaga.titulo}"?`)) removerVaga(uid, vaga.id);
+                if (confirm(`Excluir a vaga "${vaga.titulo}"?`)) removerVaga(uid, vaga.id);
               }}
             >
               🗑
@@ -190,11 +189,11 @@ function Seletor({
         onChange={(e) => aoEscolher(e.target.value)}
       >
         <option value="" disabled>
-          Select an option
+          Selecione
         </option>
         {opcoes.map((opcao) => (
           <option key={opcao} value={opcao}>
-            {displayRecruitingValue(opcao)}
+            {opcao}
           </option>
         ))}
       </select>
@@ -237,18 +236,18 @@ function FormularioVaga({
 
   return (
     <div className="cartao" style={{ marginTop: 18 }}>
-      <strong>{vaga.id ? "Edit job" : "New job"}</strong>
-      <input className="campo" placeholder="Job title" {...campo('titulo')} />
-      <input className="campo" placeholder="Company name" {...campo('empresa')} />
+      <strong>{vaga.id ? 'Editar vaga' : 'Nova vaga'}</strong>
+      <input className="campo" placeholder="Título da vaga" {...campo('titulo')} />
+      <input className="campo" placeholder="Nome da empresa" {...campo('empresa')} />
       <Seletor
-        rotulo="Contract type"
+        rotulo="Tipo de contrato"
         opcoes={OPCOES_CONTRATO}
         valor={vaga.tipoContrato}
         aoEscolher={(tipoContrato) => aoAlterar({ ...vaga, tipoContrato })}
       />
       <div>
         <span className="dica" style={{ display: 'block', marginBottom: 2 }}>
-          Work hours
+          Horário de trabalho
         </span>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <input
@@ -257,38 +256,38 @@ function FormularioVaga({
             style={{ margin: 0 }}
             value={horaDe(vaga.entradaMinutos)}
             onChange={(e) => definirHora('entradaMinutos', e.target.value)}
-            title="Start"
+            title="Entrada"
           />
-          <span>to</span>
+          <span>às</span>
           <input
             className="campo"
             type="time"
             style={{ margin: 0 }}
             value={horaDe(vaga.saidaMinutos)}
             onChange={(e) => definirHora('saidaMinutos', e.target.value)}
-            title="End"
+            title="Saída"
           />
         </div>
       </div>
       <textarea
         className="campo"
         rows={3}
-        placeholder="Pay and benefits"
+        placeholder="Salário e benefícios"
         {...campo('salarioBeneficios')}
       />
       <input
         className="campo"
-        placeholder="Experience required"
+        placeholder="Tempo de experiência"
         {...campo('tempoExperiencia')}
       />
       <Seletor
-        rotulo="Education"
+        rotulo="Escolaridade"
         opcoes={OPCOES_ESCOLARIDADE}
         valor={vaga.escolaridade}
         aoEscolher={(escolaridade) => aoAlterar({ ...vaga, escolaridade })}
       />
       <Seletor
-        rotulo="Is a driver’s license required?"
+        rotulo="Precisa de habilitação?"
         opcoes={OPCOES_SIM_NAO}
         valor={vaga.exigeHabilitacao}
         aoEscolher={(exigeHabilitacao) => aoAlterar({ ...vaga, exigeHabilitacao })}
@@ -296,14 +295,14 @@ function FormularioVaga({
       <textarea
         className="campo"
         rows={4}
-        placeholder="Key responsibilities"
+        placeholder="Resumo das atividades principais"
         {...campo('resumoAtividades')}
       />
       <input
         className="campo"
         type="number"
         min={0}
-        placeholder="Candidate limit (0 means unlimited)"
+        placeholder="Limite de candidatos (0 = sem limite)"
         {...campo('limiteCandidatos')}
       />
       {aviso && (
@@ -312,8 +311,8 @@ function FormularioVaga({
         </p>
       )}
       <div className="acoes">
-        <button className="botao" onClick={aoSalvar}>Save</button>
-        <button className="botao botao-secundario" onClick={aoFechar}>Cancel</button>
+        <button className="botao" onClick={aoSalvar}>Salvar</button>
+        <button className="botao botao-secundario" onClick={aoFechar}>Cancelar</button>
       </div>
     </div>
   );

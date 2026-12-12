@@ -32,7 +32,7 @@ let dbRef: Firestore | null = null;
 export function obterApp(): FirebaseApp {
   if (!appRef) {
     if (!firebaseConfigurado()) {
-      throw new Error("Firebase is not configured. Set the NEXT_PUBLIC_FIREBASE_* variables in .env.local.");
+      throw new Error('Configuração do Firebase ausente. Preencha as variáveis NEXT_PUBLIC_FIREBASE_* (veja .env.local.example).');
     }
     appRef = getApps()[0] ?? initializeApp(firebaseConfig);
   }

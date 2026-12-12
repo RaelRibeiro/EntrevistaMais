@@ -46,7 +46,7 @@ class FirebaseAuthRepository(
     override suspend fun entrar(email: String, senha: String): ResultadoAuth {
         return try {
             val resultado = auth.signInWithEmailAndPassword(email.trim(), senha).await()
-            val usuario = resultado.user ?: return ResultadoAuth.Erro("Account not found.")
+            val usuario = resultado.user ?: return ResultadoAuth.Erro("Conta não encontrada.")
             gravarPerfil(usuario.displayName.orEmpty(), usuario.email.orEmpty())
             ResultadoAuth.Sucesso
         } catch (e: Exception) {
@@ -58,7 +58,7 @@ class FirebaseAuthRepository(
         return try {
             val credencial = GoogleAuthProvider.getCredential(idToken, null)
             val usuario = auth.signInWithCredential(credencial).await().user
-                ?: return ResultadoAuth.Erro("Could not sign in with your Google account.")
+                ?: return ResultadoAuth.Erro("Não foi possível entrar com a conta Google.")
             gravarPerfil(usuario.displayName.orEmpty(), usuario.email.orEmpty())
             ResultadoAuth.Sucesso
         } catch (e: Exception) {
@@ -68,8 +68,8 @@ class FirebaseAuthRepository(
 
     override suspend fun atualizarNome(nome: String): ResultadoAuth {
         return try {
-            if (nome.isBlank()) return ResultadoAuth.Erro("Enter a name.")
-            val usuario = auth.currentUser ?: return ResultadoAuth.Erro("Session expired.")
+            if (nome.isBlank()) return ResultadoAuth.Erro("Informe um nome.")
+            val usuario = auth.currentUser ?: return ResultadoAuth.Erro("Sessão expirada.")
             usuario.updateProfile(
                 UserProfileChangeRequest.Builder().setDisplayName(nome.trim()).build()
             )?.await()

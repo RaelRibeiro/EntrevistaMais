@@ -126,7 +126,7 @@ fun AgendaScreen(
                 ExtendedFloatingActionButton(
                     onClick = viewModel::abrirFormulario,
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                    text = { Text("Candidate") },
+                    text = { Text("Candidato") },
                 )
             }
         },
@@ -205,7 +205,7 @@ fun AgendaScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "No candidates match this filter.",
+                        text = "Nenhum candidato encontrado com esse filtro.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -306,12 +306,12 @@ private fun DialogoHorario(
 ) {
     AlertDialog(
         onDismissRequest = aoFechar,
-        title = { Text("Change time") },
+        title = { Text("Alterar horário") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(
-                    text = "The candidate keeps this time even if the " +
-                        "schedule changes.",
+                    text = "O candidato passa a ter horário fixo, mesmo que a ordem da " +
+                        "agenda mude.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -333,8 +333,8 @@ private fun DialogoHorario(
                 }
             }
         },
-        confirmButton = { Button(onClick = aoSalvar) { Text("Save") } },
-        dismissButton = { TextButton(onClick = aoFechar) { Text("Cancel") } },
+        confirmButton = { Button(onClick = aoSalvar) { Text("Salvar") } },
+        dismissButton = { TextButton(onClick = aoFechar) { Text("Cancelar") } },
     )
 }
 
@@ -393,7 +393,7 @@ private fun DialogoCalendario(
             ) { Text("Escolher") }
         },
         dismissButton = {
-            TextButton(onClick = aoFechar) { Text("Cancel") }
+            TextButton(onClick = aoFechar) { Text("Cancelar") }
         },
     ) {
         DatePicker(state = estado, showModeToggle = false)
@@ -421,7 +421,7 @@ private fun SeletorDeDia(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = aoAnterior) {
-                Icon(Icons.Filled.ChevronLeft, contentDescription = "Previous day")
+                Icon(Icons.Filled.ChevronLeft, contentDescription = "Dia anterior")
             }
 
             TextButton(
@@ -434,7 +434,7 @@ private fun SeletorDeDia(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.CalendarMonth,
-                        contentDescription = "Open calendar",
+                        contentDescription = "Abrir calendário",
                         modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -450,7 +450,7 @@ private fun SeletorDeDia(
             }
 
             IconButton(onClick = aoProximo) {
-                Icon(Icons.Filled.ChevronRight, contentDescription = "Next day")
+                Icon(Icons.Filled.ChevronRight, contentDescription = "Próximo dia")
             }
         }
 
@@ -474,7 +474,7 @@ private fun SeletorDeDia(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            TextButton(onClick = aoHoje) { Text("Today") }
+            TextButton(onClick = aoHoje) { Text("Hoje") }
         }
     }
 }
@@ -495,15 +495,15 @@ private fun AgendaVazia(diaLotado: Boolean, aoAdicionar: () -> Unit) {
             modifier = Modifier.size(64.dp),
         )
         Text(
-            text = if (diaLotado) "Schedule full" else "No interviews on this day",
+            text = if (diaLotado) "Dia cheio" else "Nenhuma entrevista neste dia",
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(top = 16.dp),
         )
         Text(
             text = if (diaLotado) {
-                "You reached the daily interview limit defined in Settings."
+                "Você atingiu o limite de entrevistas por dia definido nas Definições."
             } else {
-                "Use the button below to add the first candidate. The next slot is calculated automatically."
+                "Toque no botão abaixo para adicionar o primeiro candidato. O horário é calculado sozinho."
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -516,7 +516,7 @@ private fun AgendaVazia(diaLotado: Boolean, aoAdicionar: () -> Unit) {
                 modifier = Modifier.padding(top = 20.dp),
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null)
-                Text("Add candidate", modifier = Modifier.padding(start = 8.dp))
+                Text("Adicionar candidato", modifier = Modifier.padding(start = 8.dp))
             }
         }
     }
@@ -597,7 +597,7 @@ private fun CartaoEntrevista(
 
                 if (entrevista.inicioManual) {
                     Text(
-                        text = "Adjusted time",
+                        text = "Horário alterado",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 4.dp),
@@ -616,7 +616,7 @@ private fun CartaoEntrevista(
             }
 
             when {
-                emAndamento -> Button(onClick = aoAbrir) { Text("Open") }
+                emAndamento -> Button(onClick = aoAbrir) { Text("Abrir") }
 
                 concluida -> Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -625,11 +625,11 @@ private fun CartaoEntrevista(
                     IconButton(onClick = aoReprovar) {
                         Icon(
                             Icons.Filled.Close,
-                            contentDescription = "Reject candidate",
+                            contentDescription = "Reprovar para a próxima fase",
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
-                    Button(onClick = aoAprovar) { Text("Approve") }
+                    Button(onClick = aoAprovar) { Text("Aprovar") }
                 }
 
                 decidida -> Row(
@@ -637,23 +637,23 @@ private fun CartaoEntrevista(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = aoReabrir) {
-                        Icon(Icons.Filled.RestartAlt, contentDescription = "Mark as completed")
+                        Icon(Icons.Filled.RestartAlt, contentDescription = "Voltar para concluída")
                     }
                     if (entrevista.status == StatusEntrevista.APROVADO) {
                         OutlinedButton(
                             onClick = aoReprovar,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        ) { Text("Reject") }
+                        ) { Text("Reprovar") }
                     } else {
                         Button(
                             onClick = aoAprovar,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        ) { Text("Approve") }
+                        ) { Text("Aprovar") }
                     }
                 }
 
                 encerrada -> IconButton(onClick = aoAbrir) {
-                    Icon(Icons.Filled.RestartAlt, contentDescription = "Reopen closed candidate")
+                    Icon(Icons.Filled.RestartAlt, contentDescription = "Reabrir candidato encerrado")
                 }
 
                 entrevista.status == StatusEntrevista.CANCELADA ||
@@ -666,7 +666,7 @@ private fun CartaoEntrevista(
                         ),
                     ) {
                         Icon(Icons.Filled.RestartAlt, contentDescription = null)
-                        Text("Reopen", modifier = Modifier.padding(start = 4.dp))
+                        Text("Reabrir", modifier = Modifier.padding(start = 4.dp))
                     }
 
                 else -> Button(
@@ -677,71 +677,71 @@ private fun CartaoEntrevista(
                     ),
                 ) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                    Text("Start", modifier = Modifier.padding(start = 4.dp))
+                    Text("Iniciar", modifier = Modifier.padding(start = 4.dp))
                 }
             }
 
             Box {
                 IconButton(onClick = { menuAberto = true }) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = "More actions")
+                    Icon(Icons.Filled.MoreVert, contentDescription = "Mais ações")
                 }
                 DropdownMenu(expanded = menuAberto, onDismissRequest = { menuAberto = false }) {
                     DropdownMenuItem(
-                        text = { Text("Move up") },
+                        text = { Text("Subir na lista") },
                         leadingIcon = { Icon(Icons.Filled.ArrowUpward, null) },
                         enabled = !emAndamento,
                         onClick = { menuAberto = false; aoSubir() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Move down") },
+                        text = { Text("Descer na lista") },
                         leadingIcon = { Icon(Icons.Filled.ArrowDownward, null) },
                         enabled = !emAndamento,
                         onClick = { menuAberto = false; aoDescer() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Approve for the next stage") },
+                        text = { Text("Aprovar para a próxima fase") },
                         leadingIcon = { Icon(Icons.Filled.Check, null) },
                         enabled = (concluida || decidida) && entrevista.status != StatusEntrevista.APROVADO,
                         onClick = { menuAberto = false; aoAprovar() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Reject") },
+                        text = { Text("Reprovar") },
                         leadingIcon = { Icon(Icons.Filled.Close, null) },
                         enabled = (concluida || decidida) && entrevista.status != StatusEntrevista.REPROVADO,
                         onClick = { menuAberto = false; aoReprovar() },
                     )
                     DropdownMenuItem(
                         text = {
-                            Text(if (entrevista.inicioManual) "Edit custom time" else "Change time")
+                            Text(if (entrevista.inicioManual) "Editar horário alterado" else "Alterar horário")
                         },
                         leadingIcon = { Icon(Icons.Filled.Schedule, null) },
                         enabled = !emAndamento,
                         onClick = { menuAberto = false; aoAlterarHorario() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Restore calculated time") },
+                        text = { Text("Voltar ao horário das Definições") },
                         leadingIcon = { Icon(Icons.Filled.Settings, null) },
                         enabled = !emAndamento && entrevista.inicioManual,
                         onClick = { menuAberto = false; aoVoltarHorarioPadrao() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Close candidate") },
+                        text = { Text("Encerrar candidato") },
                         leadingIcon = { Icon(Icons.Filled.DoneAll, null) },
                         enabled = !emAndamento && entrevista.status.encerravel,
                         onClick = { menuAberto = false; aoEncerrar() },
                     )
                     DropdownMenuItem(
-                        text = { Text("No-show") },
+                        text = { Text("Não compareceu") },
                         enabled = !emAndamento && !entrevista.status.encerravel,
                         onClick = { menuAberto = false; aoNaoCompareceu() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Cancel interview") },
+                        text = { Text("Cancelar entrevista") },
                         enabled = !emAndamento && !entrevista.status.encerravel,
                         onClick = { menuAberto = false; aoCancelar() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Reopen") },
+                        text = { Text("Reabrir") },
                         enabled = !emAndamento && (concluida || decidida || encerrada ||
                             entrevista.status != StatusEntrevista.AGENDADA),
                         onClick = { menuAberto = false; aoReabrir() },
@@ -752,7 +752,7 @@ private fun CartaoEntrevista(
                         onClick = { menuAberto = false; aoExportarPdf() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Remove candidate") },
+                        text = { Text("Remover candidato") },
                         leadingIcon = { Icon(Icons.Filled.Delete, null) },
                         enabled = !emAndamento,
                         onClick = { menuAberto = false; confirmarRemocao = true },
@@ -765,13 +765,13 @@ private fun CartaoEntrevista(
     if (confirmarRemocao) {
         AlertDialog(
             onDismissRequest = { confirmarRemocao = false },
-            title = { Text("Remove candidate?") },
-            text = { Text("${entrevista.nome} will leave the schedule and the remaining times will be recalculated.") },
+            title = { Text("Remover candidato?") },
+            text = { Text("${entrevista.nome} sai da agenda e os horários são reajustados.") },
             confirmButton = {
-                TextButton(onClick = { confirmarRemocao = false; aoRemover() }) { Text("Remove") }
+                TextButton(onClick = { confirmarRemocao = false; aoRemover() }) { Text("Remover") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmarRemocao = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmarRemocao = false }) { Text("Cancelar") }
             },
         )
     }
@@ -797,16 +797,16 @@ private fun LinhaAcoesDoDia(
     ) {
         TextButton(onClick = aoExportarPdf) {
             Icon(Icons.Filled.Share, contentDescription = null)
-            Text("Export PDF", modifier = Modifier.padding(start = 6.dp))
+            Text("Exportar PDF", modifier = Modifier.padding(start = 6.dp))
         }
         if (quantidadeEncerravel > 0) {
             OutlinedButton(onClick = { confirmarEncerramento = true }) {
                 Icon(Icons.Filled.DoneAll, contentDescription = null)
                 Text(
                     text = if (quantidadeEncerravel == 1) {
-                        "Close 1 reviewed candidate"
+                        "Encerrar 1 avaliado"
                     } else {
-                        "Close $quantidadeEncerravel evaluated candidates"
+                        "Encerrar $quantidadeEncerravel avaliados"
                     },
                     modifier = Modifier.padding(start = 6.dp),
                 )
@@ -816,9 +816,9 @@ private fun LinhaAcoesDoDia(
             TextButton(onClick = aoAlternarEncerradas) {
                 Text(
                     if (mostrarEncerradas) {
-                        "Hide closed candidates"
+                        "Ocultar encerrados"
                     } else {
-                        "Show $quantidadeEncerradas closed candidates"
+                        "Ver $quantidadeEncerradas encerrados"
                     }
                 )
             }
@@ -828,15 +828,15 @@ private fun LinhaAcoesDoDia(
     if (confirmarEncerramento) {
         AlertDialog(
             onDismissRequest = { confirmarEncerramento = false },
-            title = { Text("Close reviewed candidates?") },
+            title = { Text("Encerrar avaliados?") },
             text = {
                 Text(
                     if (quantidadeEncerravel == 1) {
-                        "The candidate leaves the daily schedule. Their record, answers, " +
-                            "and résumé are kept."
+                        "O candidato sai da lista do dia, mas o registro, as respostas " +
+                            "e o currículo continuam guardados."
                     } else {
-                        "The $quantidadeEncerravel reviewed candidates leave the daily list, " +
-                            "and their records, answers, and résumés are kept."
+                        "Os $quantidadeEncerravel candidatos avaliados saem da lista do dia, " +
+                            "mas os registros, respostas e currículos continuam guardados."
                     }
                 )
             },
@@ -844,10 +844,10 @@ private fun LinhaAcoesDoDia(
                 TextButton(onClick = {
                     confirmarEncerramento = false
                     aoEncerrarAvaliados()
-                }) { Text("Close candidate") }
+                }) { Text("Encerrar") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmarEncerramento = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmarEncerramento = false }) { Text("Cancelar") }
             },
         )
     }
@@ -870,7 +870,7 @@ private fun FiltrosAgenda(
         OutlinedTextField(
             value = busca,
             onValueChange = aoAlterarBusca,
-            label = { Text("Search by name") },
+            label = { Text("Buscar por nome") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -882,7 +882,7 @@ private fun FiltrosAgenda(
                 FilterChip(
                     selected = filtroCategoria == null,
                     onClick = { aoEscolherCategoria(null) },
-                    label = { Text("All categories") },
+                    label = { Text("Todas") },
                 )
                 categorias.forEach { categoria ->
                     FilterChip(
@@ -950,15 +950,15 @@ private fun DialogoAdicionarCandidato(
 
     AlertDialog(
         onDismissRequest = aoFechar,
-        title = { Text("New candidate") },
+        title = { Text("Novo candidato") },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    text = "The app calculates the next available time. " +
-                        "You can override it here.",
+                    text = "O horário já vem calculado pela ordem do dia. " +
+                        "Se precisar de outro, é só trocar aqui.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -979,20 +979,20 @@ private fun DialogoAdicionarCandidato(
                     )
                     if (estado.horarioManual) {
                         TextButton(onClick = aoVoltarAoHorarioCalculado) {
-                            Text("Use calculated time")
+                            Text("Usar o calculado")
                         }
                     }
                 }
                 CampoTexto(
                     valor = estado.nome,
                     aoAlterar = aoAlterarNome,
-                    rotulo = "Name",
+                    rotulo = "Nome",
                     erro = estado.erroNome,
                 )
                 CampoTexto(
                     valor = estado.telefone,
                     aoAlterar = aoAlterarTelefone,
-                    rotulo = "Phone",
+                    rotulo = "Telefone",
                     telefone = true,
                     placeholder = "(35) 99999-9999",
                 )
@@ -1000,19 +1000,19 @@ private fun DialogoAdicionarCandidato(
                     valor = estado.categoria,
                     aoAlterar = aoAlterarCategoria,
                     rotulo = "Categoria (opcional)",
-                    dica = "Example: Sales, Production, Administration.",
+                    dica = "Ex.: Vendas, Produção, Administrativo.",
                 )
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = estado.modoCurriculo == ModoCurriculo.RESUMO,
                         onClick = { aoAlterarModoCurriculo(ModoCurriculo.RESUMO) },
-                        label = { Text("Summary") },
+                        label = { Text("Resumo") },
                     )
                     FilterChip(
                         selected = estado.modoCurriculo == ModoCurriculo.ANEXO,
                         onClick = { aoAlterarModoCurriculo(ModoCurriculo.ANEXO) },
-                        label = { Text("Attach") },
+                        label = { Text("Anexar") },
                         leadingIcon = {
                             Icon(
                                 Icons.Filled.AttachFile,
@@ -1027,8 +1027,8 @@ private fun DialogoAdicionarCandidato(
                     ModoCurriculo.RESUMO -> CampoTexto(
                         valor = estado.resumoCurriculo,
                         aoAlterar = aoAlterarResumoCurriculo,
-                        rotulo = "Résumé summary",
-                        dica = "Candidate’s education, experience, and goals.",
+                        rotulo = "Resumo do currículo",
+                        dica = "Formação, experiência e objetivo do candidato.",
                         umaLinha = false,
                         minimoLinhas = 3,
                     )
@@ -1069,12 +1069,12 @@ private fun DialogoAdicionarCandidato(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                 } else {
-                    Text("Add")
+                    Text("Adicionar")
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = aoFechar, enabled = !estado.salvando) { Text("Cancel") }
+            TextButton(onClick = aoFechar, enabled = !estado.salvando) { Text("Cancelar") }
         },
     )
 }
@@ -1092,10 +1092,10 @@ private fun BlocoAnexo(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(Icons.Filled.AttachFile, contentDescription = null)
-            Text("Choose PDF or image", modifier = Modifier.padding(start = 8.dp))
+            Text("Escolher PDF ou imagem", modifier = Modifier.padding(start = 8.dp))
         }
         Text(
-            text = "The file is stored on this device and opens without a link.",
+            text = "O arquivo fica guardado no aparelho, então não depende de link.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -1135,7 +1135,7 @@ private fun BlocoAnexo(
                 IconButton(onClick = aoRemover) {
                     Icon(
                         Icons.Filled.Close,
-                        contentDescription = "Remove attachment",
+                        contentDescription = "Remover anexo",
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
                 }
@@ -1155,10 +1155,10 @@ private fun SeletorVaga(vagas: List<Vaga>, vagaSelecionada: Long?, aoSelecionar:
     ) {
         val selecionada = vagas.firstOrNull { it.id == vagaSelecionada }
         OutlinedTextField(
-            value = selecionada?.titulo ?: "No job selected",
+            value = selecionada?.titulo ?: "Sem vaga definida",
             onValueChange = {},
             readOnly = true,
-            label = { Text("Job") },
+            label = { Text("Vaga") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = aberto) },
             modifier = Modifier
                 .fillMaxWidth()
@@ -1169,7 +1169,7 @@ private fun SeletorVaga(vagas: List<Vaga>, vagaSelecionada: Long?, aoSelecionar:
             onDismissRequest = { aberto = false },
         ) {
             DropdownMenuItem(
-                text = { Text("No job selected") },
+                text = { Text("Sem vaga definida") },
                 onClick = { aberto = false; aoSelecionar(null) },
             )
             vagas.forEach { vaga ->

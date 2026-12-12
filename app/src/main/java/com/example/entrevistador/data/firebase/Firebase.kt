@@ -45,5 +45,5 @@ fun interface ProvedorUid {
 
 class AuthProvedorUid(private val auth: FirebaseAuth) : ProvedorUid {
     override fun uid(): String =
-        auth.currentUser?.uid ?: throw IllegalStateException("No active Firebase session.")
+        auth.currentUser?.uid ?: throw IllegalStateException("Não há sessão do Firebase.")
 }

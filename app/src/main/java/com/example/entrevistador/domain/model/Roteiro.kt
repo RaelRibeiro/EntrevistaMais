@@ -1,9 +1,9 @@
 package com.example.entrevistador.domain.model
 
 enum class TipoCurriculo(val rotulo: String) {
-    RESUMO("Summary"),
+    RESUMO("Resumo"),
     PDF("PDF"),
-    IMAGEM("Image"),
+    IMAGEM("Imagem"),
     ;
 
     companion object {
@@ -27,14 +27,14 @@ data class Roteiro(
 }
 
 enum class TipoResposta(val rotulo: String) {
-    TEXTO("Text"),
-    TEXTO_LONGO("Long text"),
-    NUMERO("Number"),
-    SIM_NAO("Yes/No"),
-    DATA("Date"),
-    AUTOMATICO("Automatic"),
-    TABELA_EXPERIENCIAS("Employment history table"),
-    SECAO("Section"),
+    TEXTO("Texto"),
+    TEXTO_LONGO("Texto longo"),
+    NUMERO("Número"),
+    SIM_NAO("Sim/Não"),
+    DATA("Data"),
+    AUTOMATICO("Automático"),
+    TABELA_EXPERIENCIAS("Tabela de locais"),
+    SECAO("Seção"),
 }
 
 data class Pergunta(
@@ -49,11 +49,11 @@ data class Pergunta(
 )
 
 enum class RespostaAutomatica(val rotulo: String) {
-    DIA_E_HORA("Interview date and time"),
-    NOME_CANDIDATO("Candidate name"),
-    TELEFONE_CANDIDATO("Candidate phone number"),
-    DADOS_DA_VAGA("Job details"),
-    NENHUMA("Enter manually"),
+    DIA_E_HORA("Dia e hora da entrevista"),
+    NOME_CANDIDATO("Nome do candidato"),
+    TELEFONE_CANDIDATO("Telefone do candidato"),
+    DADOS_DA_VAGA("Informações da vaga"),
+    NENHUMA("Preencher manualmente"),
 }
 
 data class Experiencia(
@@ -102,9 +102,9 @@ data class Vaga(
 
     fun resumoCurto(): String = listOfNotNull(
         titulo.takeIf { it.isNotBlank() },
-        empresa.takeIf { it.isNotBlank() }?.let { "Company: $it" },
-        horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Hours: $it" },
-        salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Pay: $it" },
+        empresa.takeIf { it.isNotBlank() }?.let { "Empresa: $it" },
+        horarioTrabalho.takeIf { it.isNotBlank() }?.let { "Horário: $it" },
+        salarioBeneficios.takeIf { it.isNotBlank() }?.let { "Salário: $it" },
     ).joinToString(" · ")
 
     companion object {
