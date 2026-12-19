@@ -8,6 +8,18 @@ Agenda de entrevistas para recrutadores, feita nos dois lugares que importam: **
 
 ---
 
+## Desempenho e sincronização
+
+```mermaid
+flowchart LR
+ A[Lista ordenada] --> B[Horários do dia] --> C[Agenda]
+ C --> D[Firestore] --> E[Confirmação de gravações pendentes]
+```
+
+O recálculo aproveita a lista ordenada para localizar cada candidato. Rode `node --experimental-strip-types web/test/agenda.mjs` com Node 22. O teste realiza 300 medições após 20 aquecimentos com mil candidatos e dez horários. Verifica ordem, horário de almoço e preservação da entrada. Compare os dados [antes](benchmarks/before.json) e [depois](benchmarks/after.json).
+
+A página reserva espaço para ações durante a autenticação. Em duas medições locais da página inicial com Lighthouse 12.8.2, o desempenho passou de 88 para 98 e o CLS de 0,187 para 0,015. O LCP permaneceu próximo de 2,44 s. Consulte os relatórios [inicial](benchmarks/lighthouse-before.json) e [final](benchmarks/lighthouse.json). São resultados de laboratório. A versão web também sinaliza perda de conexão e aguarda as gravações pendentes após a reconexão.
+
 ## Por que existe
 
 Agendar entrevista costuma virar uma planilha improvisada. O recrutador anota nome, telefone e horário, depois descobre que o horário anterior atrasou e tem que remarcar todo o resto na mão.

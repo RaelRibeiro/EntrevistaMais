@@ -849,6 +849,11 @@ label.campo.arquivo {
   margin: 0;
 }
 
+.pagina-inicial[aria-busy="true"] .lp-acoes,
+.pagina-inicial[aria-busy="true"] .nav a {
+  visibility: hidden;
+}
+
 .lp-acoes {
   display: flex;
   flex-wrap: wrap;

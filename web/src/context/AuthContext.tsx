@@ -18,7 +18,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { doc, setDoc, Timestamp } from 'firebase/firestore';
-import { obterAuth, obterDb } from '@/lib/firebase';
+import { firebaseConfigurado, obterAuth, obterDb } from '@/lib/firebase';
 
 interface AuthDados {
   usuario: User | null;
@@ -36,6 +36,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
+    if (!firebaseConfigurado()) {
+      setCarregando(false);
+      return;
+    }
     const desativar = onAuthStateChanged(obterAuth(), (user) => {
       setUsuario(user);
       setCarregando(false);

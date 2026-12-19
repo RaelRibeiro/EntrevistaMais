@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { AuthProvider } from '@/context/AuthContext';
 import { RegistroPwa } from '@/components/RegistroPwa';
+import { EstadoSincronizacao } from '@/components/EstadoSincronizacao';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR">
       <body>
         <RegistroPwa />
+        <EstadoSincronizacao />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

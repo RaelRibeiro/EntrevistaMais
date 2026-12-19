@@ -65,14 +65,11 @@ export function recalcular(
   entrevistas: Entrevista[],
 ): Entrevista[] {
   const ordenados = [...entrevistas].sort((a, b) => a.ordem - b.ordem);
-  const candidatos = ordenados.map((e) => ({ id: e.id, nome: e.nome }));
-  const calculados = calcularHorarios(definicoes, candidatos);
-  const porId = new Map(entrevistas.map((e) => [e.id, e]));
+  const calculados = calcularHorarios(definicoes, ordenados);
 
   const resultado: Entrevista[] = [];
   calculados.forEach((item, indice) => {
-    const original = porId.get(item.candidato.id);
-    if (!original) return;
+    const original = ordenados[indice];
     resultado.push({
       ...original,
       ordem: indice,

@@ -1,0 +1,11 @@
+{
+  "version": "12.8.2",
+  "performance": 0.88,
+  "audits": {
+    "first-contentful-paint": 776.68335,
+    "largest-contentful-paint": 2435.05005,
+    "total-blocking-time": 109.5,
+    "cumulative-layout-shift": 0.186549975280724,
+    "total-byte-weight": 275075
+  }
+}

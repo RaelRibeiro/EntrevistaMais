@@ -72,7 +72,7 @@ export default function PaginaInicial() {
   const { usuario, carregando } = useAuth();
   const mobile = useMobile();
 
-  const acoes = !carregando && (
+  const acoes = (
     <>
       {usuario ? (
         <Link className="botao lp-botao" href="/agenda">
@@ -96,13 +96,12 @@ export default function PaginaInicial() {
   );
 
   return (
-    <main className="pagina pagina-inicial">
+    <main className="pagina pagina-inicial" aria-busy={carregando}>
       <header className="cabecalho">
         <nav className="nav">
           <span className="marca">EntrevistaMais</span>
           <span className="espaco" />
-          {!carregando &&
-            (usuario ? (
+          {usuario ? (
               <Link href="/agenda" className="ativo">
                 Abrir agenda
               </Link>
@@ -113,7 +112,7 @@ export default function PaginaInicial() {
                   Criar conta
                 </Link>
               </>
-            ))}
+            )}
         </nav>
       </header>
 
